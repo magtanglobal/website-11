@@ -1,0 +1,1088 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr" id="root-html">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact Us — RestoraCare Physiotherapy & Rehabilitation Clinic</title>
+    <meta name="description" content="Get in touch with RestoraCare Physiotherapy. Request an appointment, consult our clinical triage team, view clinic hours, directions, and transit options.">
+    <link rel="icon" href="favicon.svg" type="image/svg+xml">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="style.css?v=51">
+    <script>(function(){try{if(localStorage.getItem('rc-dark')==='1'){document.documentElement.classList.add('dark')}if(localStorage.getItem('rc-rtl')==='1'){document.documentElement.setAttribute('dir','rtl')}}catch(e){}})();</script>
+    <style>
+        /* 1. Page Hero Banner */
+        .page-hero {
+            background: linear-gradient(135deg, rgba(10, 92, 80, 0.72) 0%, rgba(15, 23, 42, 0.80) 100%),
+                        url('assets/images/contact-hero.jpg') center/cover no-repeat;
+        }
+
+        /* Section 2: Contact Info Cards (3 Columns / Centered) */
+        .info-cards-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1.75rem;
+            margin-top: 0;
+            position: relative;
+            z-index: 3;
+        }
+        .info-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-lg);
+            overflow: hidden;
+            box-shadow: var(--shadow-md);
+            transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s ease, border-color 0.35s ease;
+            display: flex;
+            flex-direction: column;
+            position: relative;
+        }
+        .info-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: linear-gradient(90deg, var(--primary), var(--secondary));
+            opacity: 0;
+            transform: scaleX(0);
+            transform-origin: left;
+            transition: opacity 0.35s ease, transform 0.35s ease;
+            z-index: 2;
+        }
+        .info-card:hover {
+            border-color: var(--primary);
+            transform: translateY(-8px);
+            box-shadow: 0 22px 44px -10px rgba(18, 153, 127, 0.25);
+        }
+        .info-card:hover::before {
+            opacity: 1;
+            transform: scaleX(1);
+        }
+        .info-card-img-wrap {
+            height: 180px;
+            overflow: hidden;
+            position: relative;
+        }
+        .info-card-img-wrap img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+            transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        .info-card:hover .info-card-img-wrap img {
+            transform: scale(1.08);
+        }
+        .info-card-body {
+            padding: 1.5rem;
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+        }
+        .info-card-icon-tag {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.4rem;
+            font-size: 0.75rem;
+            font-weight: 600;
+            color: var(--text);
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            margin-bottom: 0.4rem;
+        }
+        .info-card-title {
+            font-size: 1.15rem;
+            font-weight: 600;
+            color: var(--text);
+            margin-bottom: 0.65rem;
+        }
+        .info-card-desc {
+            font-size: 0.875rem;
+            font-weight: 450;
+            color: var(--text-light);
+            line-height: 1.55;
+            margin-bottom: 1.25rem;
+            flex-grow: 1;
+        }
+        .info-card-list {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+            font-size: 0.84375rem;
+            color: var(--text);
+            border-top: 1px solid var(--border);
+            padding-top: 1rem;
+        }
+        .info-card-list li {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        .info-card-list i {
+            color: inherit;
+            font-size: 0.9rem;
+            width: 16px;
+        }
+        .info-card-list a {
+            color: inherit;
+            text-decoration: none;
+            font-weight: 500;
+            transition: color var(--transition-fast);
+        }
+        .info-card-list a:hover {
+            color: var(--primary);
+            text-decoration: underline;
+        }
+        html.dark .info-card-list a {
+            color: #FFFFFF;
+        }
+        html.dark .info-card-list a:hover {
+            color: var(--primary-light);
+            text-decoration: underline;
+        }
+
+        /* Section 3: Booking & Inquiry Form */
+        .contact-form-layout {
+            display: grid;
+            grid-template-columns: 1fr 1.2fr;
+            gap: 3.5rem;
+            align-items: flex-start;
+        }
+        .form-info-panel {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-lg);
+            padding: 2.25rem 2rem;
+            box-shadow: var(--shadow-sm);
+        }
+        .form-promise-list {
+            display: flex;
+            flex-direction: column;
+            gap: 1.25rem;
+            margin-top: 1.75rem;
+        }
+        .form-promise-item {
+            display: flex;
+            gap: 1rem;
+            align-items: flex-start;
+        }
+        .promise-icon-wrap {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: var(--bg-alt);
+            color: var(--text);
+            border: 1px solid var(--border);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            font-size: 1rem;
+        }
+        .promise-title {
+            font-size: 0.95rem;
+            font-weight: 600;
+            color: var(--text);
+            margin-bottom: 0.25rem;
+        }
+        .promise-desc {
+            font-size: 0.8125rem;
+            font-weight: 450;
+            color: var(--text-light);
+            line-height: 1.45;
+            margin: 0;
+        }
+
+        .booking-form-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-lg);
+            padding: 2.5rem 2.25rem;
+            box-shadow: var(--shadow-md);
+        }
+        .form-row-stacked {
+            display: flex;
+            flex-direction: column;
+            gap: 0.4rem;
+            margin-bottom: 1.25rem;
+        }
+        .form-row-stacked label {
+            font-size: 0.84375rem;
+            font-weight: 500;
+            color: var(--text);
+        }
+        .form-row-stacked label span.req {
+            color: #E53E3E;
+        }
+        .form-row-stacked input,
+        .form-row-stacked select,
+        .form-row-stacked textarea {
+            width: 100%;
+            padding: 0.75rem 1rem;
+            border: 1px solid var(--border);
+            border-radius: var(--radius-sm);
+            background-color: var(--bg-alt);
+            color: var(--text);
+            font-size: 0.875rem;
+            font-family: inherit;
+            transition: all var(--transition-fast);
+        }
+        .form-row-stacked select {
+            appearance: none;
+            -webkit-appearance: none;
+            padding-right: 2.75rem;
+            cursor: pointer;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%2364748B' stroke-width='2.25' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
+            background-repeat: no-repeat;
+            background-position: right 1rem center;
+            background-size: 16px 16px;
+        }
+        html.dark .form-row-stacked select {
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23CBD5E1' stroke-width='2.25' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
+        }
+        [dir="rtl"] .form-row-stacked select,
+        html[dir="rtl"] .form-row-stacked select {
+            padding-right: 1rem;
+            padding-left: 2.75rem;
+            background-position: left 1rem center;
+        }
+        .form-row-stacked select option {
+            background-color: var(--bg-card);
+            color: var(--text);
+        }
+        .form-row-stacked input:focus,
+        .form-row-stacked select:focus,
+        .form-row-stacked textarea:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(14, 124, 107, 0.15);
+            background-color: var(--bg-card);
+        }
+        .form-two-col {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1.25rem;
+        }
+        .form-privacy-check {
+            display: flex;
+            align-items: flex-start;
+            gap: 0.6rem;
+            margin-bottom: 1.5rem;
+            font-size: 0.8125rem;
+            font-weight: 450;
+            color: var(--text-light);
+            line-height: 1.45;
+        }
+        .form-privacy-check input[type="checkbox"] {
+            margin-top: 0.2rem;
+            accent-color: var(--primary);
+            width: 16px;
+            height: 16px;
+        }
+        .form-feedback-alert {
+            display: none;
+            padding: 1rem 1.25rem;
+            background: rgba(14, 124, 107, 0.12);
+            border: 1px solid var(--primary);
+            border-radius: var(--radius-sm);
+            color: var(--primary);
+            font-size: 0.875rem;
+            font-weight: 500;
+            margin-bottom: 1.25rem;
+            align-items: center;
+            gap: 0.6rem;
+        }
+
+        /* Section 4: Location Map & Transit */
+        .location-section-grid {
+            display: grid;
+            grid-template-columns: 1.1fr 0.9fr;
+            gap: 2.5rem;
+            align-items: stretch;
+        }
+        .map-frame-box {
+            border-radius: var(--radius-lg);
+            overflow: hidden;
+            box-shadow: var(--shadow-md);
+            border: 1px solid var(--border);
+            height: 100%;
+            min-height: 440px;
+            display: flex;
+        }
+        .map-frame-box img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+            flex: 1;
+        }
+        .transit-cards-stack {
+            display: flex;
+            flex-direction: column;
+            gap: 1.25rem;
+        }
+        .transit-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-md);
+            padding: 1.25rem;
+            transition: all var(--transition-fast);
+        }
+        .transit-card:hover {
+            border-color: var(--primary);
+            box-shadow: var(--shadow-sm);
+        }
+        .transit-header {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            margin-bottom: 0.45rem;
+        }
+        .transit-icon {
+            width: 24px;
+            min-width: 24px;
+            height: 24px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.15rem;
+            color: var(--text);
+            flex-shrink: 0;
+            line-height: 1;
+        }
+        .transit-icon i {
+            display: inline-block;
+            line-height: 1;
+        }
+        .transit-title {
+            font-size: 0.95rem;
+            font-weight: 600;
+            color: var(--text);
+            margin: 0 !important;
+            padding: 0 !important;
+            line-height: 1.3;
+        }
+        .transit-desc {
+            font-size: 0.8125rem;
+            font-weight: 450;
+            color: var(--text-light);
+            line-height: 1.45;
+            margin: 0;
+        }
+
+        /* Section 5: Accessibility */
+        #accessibility {
+            padding: 3rem 0;
+        }
+        #accessibility .section-header {
+            margin-bottom: 1.75rem !important;
+        }
+        .access-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 1.5rem;
+            margin-top: 0;
+        }
+        .access-facility-media {
+            margin-top: 1.5rem;
+            border-radius: var(--radius-lg);
+            overflow: hidden;
+            box-shadow: var(--shadow-md);
+            border: 1px solid var(--border);
+        }
+        .access-facility-media img {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+        .access-item {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-md);
+            padding: 1.75rem 1.25rem;
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            transition: all var(--transition-normal);
+        }
+        .access-item:hover {
+            border-color: var(--secondary);
+            transform: translateY(-4px);
+            box-shadow: var(--shadow-md);
+        }
+        .access-icon-circle {
+            width: 52px;
+            height: 52px;
+            border-radius: 50%;
+            background: var(--bg-alt);
+            color: var(--text);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.25rem;
+            margin-bottom: 1rem;
+            border: 1px solid var(--border);
+        }
+        .access-title {
+            font-size: 1rem;
+            font-weight: 600;
+            color: var(--text);
+            margin-bottom: 0.4rem;
+        }
+        .access-desc {
+            font-size: 0.8125rem;
+            font-weight: 450;
+            color: var(--text-light);
+            line-height: 1.5;
+            margin: 0;
+        }
+
+        /* Section 6: FAQ Accordion */
+        .contact-faq-wrapper {
+            max-width: 820px;
+            margin: 2.5rem auto 0;
+        }
+        .faq-accordion-item {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-md);
+            margin-bottom: 1rem;
+            overflow: hidden;
+            transition: border-color var(--transition-fast);
+        }
+        .faq-accordion-item.active {
+            border-color: var(--primary);
+        }
+        .faq-header-btn {
+            width: 100%;
+            padding: 1.25rem 1.5rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: transparent;
+            border: none;
+            cursor: pointer;
+            text-align: left;
+            font-size: 1rem;
+            font-weight: 600;
+            color: var(--text);
+            transition: color var(--transition-fast);
+        }
+        .faq-header-btn:hover {
+            color: var(--primary);
+        }
+        .faq-header-btn i {
+            color: inherit;
+            font-size: 0.875rem;
+            transition: transform var(--transition-fast);
+        }
+        .faq-accordion-item.active .faq-header-btn i {
+            transform: rotate(180deg);
+        }
+        .faq-body-content {
+            display: none;
+            padding: 0 1.5rem 1.25rem;
+            font-size: 0.875rem;
+            font-weight: 450;
+            color: var(--text-light);
+            line-height: 1.6;
+        }
+        .faq-accordion-item.active .faq-body-content {
+            display: block;
+        }
+
+        /* Section 7: Urgent Triage CTA */
+        .triage-cta-section {
+            background: #0A5C50 url('assets/images/contact-hotline.jpg') center/cover no-repeat;
+            position: relative;
+            color: #FFFFFF;
+            padding: 4.5rem 0 3.5rem;
+            text-align: center;
+            overflow: hidden;
+        }
+        .triage-cta-overlay {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(135deg, rgba(10, 92, 80, 0.94) 0%, rgba(14, 124, 107, 0.92) 100%);
+            z-index: 1;
+        }
+        .triage-cta-inner {
+            position: relative;
+            z-index: 2;
+            max-width: 760px;
+            margin: 0 auto;
+        }
+        .triage-cta-title {
+            font-size: 2.25rem;
+            font-weight: 600;
+            line-height: 1.25;
+            margin-bottom: 1rem;
+            color: #FFFFFF;
+        }
+        .triage-cta-desc {
+            font-size: 1.05rem;
+            font-weight: 450;
+            color: rgba(255, 255, 255, 0.92);
+            line-height: 1.6;
+            margin-bottom: 2rem;
+        }
+        .triage-cta-actions {
+            display: inline-flex;
+            justify-content: center;
+            align-items: center;
+            gap: 1rem;
+            flex-wrap: wrap;
+            margin-bottom: 1.75rem;
+        }
+        .triage-trust-row {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 1.5rem;
+            flex-wrap: wrap;
+            font-size: 0.8125rem;
+            font-weight: 500;
+            color: rgba(255, 255, 255, 0.85);
+        }
+        .triage-trust-row span {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.4rem;
+        }
+        .triage-trust-row i {
+            color: inherit;
+        }
+
+        /* Responsive Overrides */
+        @media (max-width: 1024px) {
+            .contact-hero-title { font-size: 2.25rem; }
+            .info-cards-grid {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 1.5rem;
+                margin-top: 0;
+            }
+            .info-cards-grid > :last-child:nth-child(odd) {
+                grid-column: 1 / -1;
+                max-width: calc(50% - 0.75rem);
+                margin-left: auto;
+                margin-right: auto;
+                width: 100%;
+                justify-self: center;
+            }
+            .contact-form-layout {
+                grid-template-columns: minmax(0, 1fr);
+                gap: 2rem;
+                width: 100%;
+                min-width: 0;
+            }
+            .form-info-panel,
+            .booking-form-card {
+                min-width: 0;
+                width: 100%;
+            }
+            .location-section-grid { grid-template-columns: 1fr; }
+            .map-frame-box { height: 320px; }
+            .access-grid { grid-template-columns: repeat(2, 1fr); }
+        }
+
+        @media (max-width: 768px) {
+            .contact-hero-section { padding: 3.5rem 0 2.5rem; }
+            .contact-hero-title { font-size: 1.85rem; }
+            .contact-hero-subtitle { font-size: 0.95rem; }
+            .form-two-col { grid-template-columns: 1fr; gap: 0; }
+            .booking-form-card { padding: 1.5rem 1.15rem; }
+            .form-info-panel { padding: 1.5rem 1.15rem; }
+            .triage-cta-title { font-size: 1.75rem; }
+            .triage-cta-actions { flex-direction: column; width: 100%; }
+            .triage-cta-actions .btn { width: 100%; }
+            .triage-trust-row { flex-direction: column; gap: 0.5rem; }
+        }
+
+        @media (max-width: 575px) {
+            .access-grid { grid-template-columns: 1fr; }
+        }
+
+        @media (max-width: 640px) {
+            .info-cards-grid {
+                grid-template-columns: 1fr;
+                max-width: 480px;
+                margin-left: auto;
+                margin-right: auto;
+            }
+            .info-cards-grid > :last-child:nth-child(odd) {
+                grid-column: auto;
+                max-width: 100%;
+                justify-self: stretch;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .booking-form-card { padding: 1.25rem 0.85rem !important; }
+            .form-info-panel { padding: 1.25rem 0.85rem !important; }
+            .booking-form-card .btn {
+                white-space: normal !important;
+                text-align: center !important;
+                padding: 0.75rem 1rem !important;
+                font-size: 0.9375rem !important;
+                width: 100% !important;
+            }
+            .form-row-stacked input,
+            .form-row-stacked select,
+            .form-row-stacked textarea {
+                max-width: 100% !important;
+                box-sizing: border-box !important;
+            }
+            .form-privacy-check label {
+                font-size: 0.75rem !important;
+                line-height: 1.4 !important;
+            }
+        }
+
+        @media (max-width: 360px) {
+            .booking-form-card { padding: 1rem 0.75rem !important; }
+            .form-info-panel { padding: 1rem 0.75rem !important; }
+            .section-title { font-size: 1.35rem !important; }
+            .triage-trust-row { font-size: 0.8rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- NAVBAR PLACEHOLDER (Populated by components.js) -->
+    <div id="navbar-placeholder"></div>
+
+    <main id="main-content">
+
+        <!-- ==========================================================================
+             SECTION 1: PAGE HERO BANNER
+             ========================================================================== -->
+        <section class="page-hero page-hero-contact" aria-label="Contact Hero Banner">
+            <div class="container">
+                <!-- Breadcrumb Navigation -->
+                <nav class="breadcrumb-nav fade-up" aria-label="Breadcrumb">
+                    <ol class="breadcrumb">
+                        <li><a href="index.html"><i class="fas fa-home"></i> Home</a></li>
+                        <li><i class="fas fa-chevron-right breadcrumb-separator" aria-hidden="true"></i></li>
+                        <li aria-current="page">Contact Us</li>
+                    </ol>
+                </nav>
+
+                <!-- Hero Title & Subtitle -->
+                <h1 class="page-hero-title fade-up">We're Here to Guide Your Recovery Journey</h1>
+                <p class="page-hero-subtitle fade-up">
+                    Have questions about our physical therapy protocols, need help verifying health insurance, or ready to book your initial clinical evaluation? Reach our friendly care coordinators directly.
+                </p>
+            </div>
+        </section>
+
+        <!-- ===================================================
+             SECTION 2: MULTI-CHANNEL CONTACT & CLINIC INFO
+             =================================================== -->
+        <section class="section" style="padding-top: 3.5rem; padding-bottom: 3.5rem;" aria-label="Clinic Contact Cards">
+            <div class="container">
+                <div class="info-cards-grid">
+                    <!-- Card 1: Clinic Facility -->
+                    <div class="info-card">
+                        <div class="info-card-img-wrap">
+                            <img src="assets/images/contact-building.jpg" alt="RestoraCare Clinic Building" loading="lazy">
+                        </div>
+                        <div class="info-card-body">
+                            <span class="info-card-icon-tag"><i class="fas fa-location-dot"></i> Main Campus</span>
+                            <h3 class="info-card-title">Clinic Location & Parking</h3>
+                            <p class="info-card-desc">
+                                Conveniently situated in the central medical district, featuring step-free access and reserved parking stalls directly entrance.
+                            </p>
+                            <ul class="info-card-list">
+                                <li><i class="fas fa-map-pin"></i> 104 Healthcare Blvd, Suite 400</li>
+                                <li><i class="fas fa-city"></i> Medical Arts Pavilion, Metro District</li>
+                                <li><i class="fas fa-car-side"></i> Dedicated Patient Parking (Validation Free)</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <!-- Card 2: Clinical Inquiries -->
+                    <div class="info-card">
+                        <div class="info-card-img-wrap">
+                            <img src="assets/images/contact-consultation.jpg" alt="Consultation desk and coordinators" loading="lazy">
+                        </div>
+                        <div class="info-card-body">
+                            <span class="info-card-icon-tag"><i class="fas fa-comments"></i> Patient Services</span>
+                            <h3 class="info-card-title">Inquiries & Appointments</h3>
+                            <p class="info-card-desc">
+                                Direct coordination with our clinical intake team for new patient bookings, insurance pre-authorization, and inquiries.
+                            </p>
+                            <ul class="info-card-list">
+                                <li><i class="fas fa-phone"></i> Main: <a href="tel:18001234567">(800) 123-4567</a></li>
+                                <li><i class="fas fa-envelope"></i> Email: <a href="mailto:care@restoracare.org">care@restoracare.org</a></li>
+                                <li><i class="fas fa-shield-halved"></i> Secure Patient Portal 24/7 Access</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <!-- Card 3: Operating Hours -->
+                    <div class="info-card">
+                        <div class="info-card-img-wrap">
+                            <img src="assets/images/contact-support.jpg" alt="Clinic reception and schedule" loading="lazy">
+                        </div>
+                        <div class="info-card-body">
+                            <span class="info-card-icon-tag"><i class="fas fa-calendar-days"></i> Operating Hours</span>
+                            <h3 class="info-card-title">Clinic Hours & Triage</h3>
+                            <p class="info-card-desc">
+                                Flexible early-morning and late-evening appointment slots designed to fit seamlessly into demanding work and family schedules.
+                            </p>
+                            <ul class="info-card-list">
+                                <li><i class="fas fa-clock"></i> Monday – Friday: 7:00 AM – 7:30 PM</li>
+                                <li><i class="fas fa-clock"></i> Saturday: 8:00 AM – 3:00 PM</li>
+                                <li><i class="fas fa-hospital"></i> Sunday: Closed (Acute Hotline Open)</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===================================================
+             SECTION 3: CLINICAL APPOINTMENT & INQUIRY FORM
+             =================================================== -->
+        <section class="section bg-alt" id="appointment-form" aria-labelledby="form-heading">
+            <div class="container">
+                <div class="contact-form-layout">
+                    <div class="form-info-panel">
+                        <span class="section-tag">FAST INTAKE</span>
+                        <h2 class="section-title text-left" id="form-heading" style="margin-bottom: 1rem;">
+                            Schedule Your Assessment or Request Clinical Info
+                        </h2>
+                        <p class="section-desc text-left" style="margin-bottom: 1.5rem;">
+                            Fill out the form to request your preferred evaluation time or ask questions regarding insurance coverage. A clinical care coordinator will review your inquiry and respond within 2 business hours.
+                        </p>
+
+                        <div class="form-promise-list">
+                            <div class="form-promise-item">
+                                <div class="promise-icon-wrap"><i class="fas fa-user-shield"></i></div>
+                                <div>
+                                    <h4 class="promise-title">Strict HIPAA Privacy</h4>
+                                    <p class="promise-desc">Your medical information and symptoms are encrypted and never disclosed to third parties.</p>
+                                </div>
+                            </div>
+                            <div class="form-promise-item">
+                                <div class="promise-icon-wrap"><i class="fas fa-receipt"></i></div>
+                                <div>
+                                    <h4 class="promise-title">Zero Obligation Insurance Check</h4>
+                                    <p class="promise-desc">We verify your benefits before your first visit with zero surprise out-of-pocket costs.</p>
+                                </div>
+                            </div>
+                            <div class="form-promise-item">
+                                <div class="promise-icon-wrap"><i class="fas fa-calendar-check"></i></div>
+                                <div>
+                                    <h4 class="promise-title">Guaranteed 48-Hour Openings</h4>
+                                    <p class="promise-desc">Prompt appointments so you never wait weeks for acute pain and injury relief.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="booking-form-card">
+                        <div class="form-feedback-alert" id="formSuccessAlert" role="alert">
+                            <i class="fas fa-circle-check"></i>
+                            <span>Thank you! Your appointment request has been submitted. Our clinical coordinator will call you shortly.</span>
+                        </div>
+
+                        <form id="clinicContactForm" onsubmit="handleContactSubmit(event)">
+                            <div class="form-two-col">
+                                <div class="form-row-stacked">
+                                    <label for="fullName">Full Name <span class="req">*</span></label>
+                                    <input type="text" id="fullName" name="fullName" placeholder="e.g. Jane Doe" required>
+                                </div>
+                                <div class="form-row-stacked">
+                                    <label for="emailAddr">Email Address <span class="req">*</span></label>
+                                    <input type="email" id="emailAddr" name="emailAddr" placeholder="jane@example.com" required>
+                                </div>
+                            </div>
+
+                            <div class="form-two-col">
+                                <div class="form-row-stacked">
+                                    <label for="phoneNumber">Phone Number <span class="req">*</span></label>
+                                    <input type="tel" id="phoneNumber" name="phoneNumber" placeholder="(555) 000-0000" required>
+                                </div>
+                                <div class="form-row-stacked">
+                                    <label for="therapyFocus">Therapy Specialty of Interest</label>
+                                    <select id="therapyFocus" name="therapyFocus">
+                                        <option value="sports">Sports Injury Rehabilitation</option>
+                                        <option value="spine">Spine & Chronic Back Pain</option>
+                                        <option value="postsurg">Post-Surgical Joint Restoration</option>
+                                        <option value="neuro">Neurological & Stroke Recovery</option>
+                                        <option value="general">General Musculoskeletal Evaluation</option>
+                                    </select>
+                                </div>
+                            </div>
+
+                            <div class="form-two-col">
+                                <div class="form-row-stacked">
+                                    <label for="preferredTime">Preferred Time of Day</label>
+                                    <select id="preferredTime" name="preferredTime">
+                                        <option value="morning">Morning (7:00 AM – 11:30 AM)</option>
+                                        <option value="afternoon">Early Afternoon (12:00 PM – 3:30 PM)</option>
+                                        <option value="evening">Late Afternoon / Evening (4:00 PM – 7:30 PM)</option>
+                                    </select>
+                                </div>
+                                <div class="form-row-stacked">
+                                    <label for="insuranceProvider">Health Insurance Provider</label>
+                                    <input type="text" id="insuranceProvider" name="insuranceProvider" placeholder="e.g. BlueCross, Aetna, Medicare (or Self-Pay)">
+                                </div>
+                            </div>
+
+                            <div class="form-row-stacked">
+                                <label for="clinicalNotes">Describe Your Symptoms or Questions <span class="req">*</span></label>
+                                <textarea id="clinicalNotes" name="clinicalNotes" rows="4" placeholder="Briefly describe your pain location, duration, or any upcoming surgeries..." required></textarea>
+                            </div>
+
+                            <div class="form-privacy-check">
+                                <input type="checkbox" id="privacyConsent" required>
+                                <label for="privacyConsent">I consent to RestoraCare processing my inquiry in accordance with HIPAA standards and clinic privacy policies.</label>
+                            </div>
+
+                            <button type="submit" class="btn btn-primary btn-lg w-full">
+                                <i class="fas fa-paper-plane"></i> Submit Request & Secure Assessment
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===================================================
+             SECTION 4: CLINIC LOCATION MAP & TRANSIT GUIDE
+             =================================================== -->
+        <section class="section" id="location-map" aria-labelledby="map-heading">
+            <div class="container">
+                <div class="location-section-grid">
+                    <div class="map-frame-box">
+                        <img src="assets/images/contact-map.jpg" alt="RestoraCare clinic location and transit map" loading="lazy">
+                    </div>
+
+                    <div>
+                        <span class="section-tag">ACCESSIBLE ARRIVAL</span>
+                        <h2 class="section-title text-left" id="map-heading" style="margin-bottom: 1rem;">
+                            Prime Medical Pavilion Location & Transit Options
+                        </h2>
+                        <p class="section-desc text-left" style="margin-bottom: 1.5rem;">
+                            Finding RestoraCare is straightforward whether arriving by car, rideshare, or municipal rapid transit. Our facility is engineered for mobility impaired access.
+                        </p>
+
+                        <div class="transit-cards-stack">
+                            <div class="transit-card">
+                                <div class="transit-header">
+                                    <div class="transit-icon"><i class="fas fa-car"></i></div>
+                                    <h4 class="transit-title">Driving & Patient Parking</h4>
+                                </div>
+                                <p class="transit-desc">
+                                    Direct access off Route 80 (Exit 14). Free validated patient parking garage with 8 reserved disabled parking bays adjacent to our elevators.
+                                </p>
+                            </div>
+
+                            <div class="transit-card">
+                                <div class="transit-header">
+                                    <div class="transit-icon"><i class="fas fa-train-subway"></i></div>
+                                    <h4 class="transit-title">Subway & Rail Transit</h4>
+                                </div>
+                                <p class="transit-desc">
+                                    Metro Blue Line — "Medical Center Station" is situated 150 meters from our entrance with step-free elevators direct to street level.
+                                </p>
+                            </div>
+
+                            <div class="transit-card">
+                                <div class="transit-header">
+                                    <div class="transit-icon"><i class="fas fa-bus"></i></div>
+                                    <h4 class="transit-title">City Bus Routes</h4>
+                                </div>
+                                <p class="transit-desc">
+                                    City Transit Routes 12, 44, and Rapid Express 8 stop directly opposite the main pavilion entrance every 10 minutes.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===================================================
+             SECTION 5: ACCESSIBILITY & PATIENT CONCIERGE
+             =================================================== -->
+        <section class="section bg-alt" id="accessibility" aria-labelledby="access-heading">
+            <div class="container">
+                <div class="section-header text-center">
+                    <span class="section-tag">INCLUSIVE CLINICAL SPACES</span>
+                    <h2 class="section-title" id="access-heading">Engineered for Complete Accessibility</h2>
+                    <p class="section-desc">
+                        Every touchpoint of our facility is purpose-built to accommodate patients with limited mobility, assistive walkers, wheelchairs, and sensory sensitivities.
+                    </p>
+                </div>
+
+                <div class="access-grid">
+                    <div class="access-item">
+                        <div class="access-icon-circle"><i class="fas fa-wheelchair"></i></div>
+                        <h3 class="access-title">100% ADA Step-Free</h3>
+                        <p class="access-desc">Step-free access from curb to suite with power sliding doors and wide clinic halls.</p>
+                    </div>
+
+                    <div class="access-item">
+                        <div class="access-icon-circle"><i class="fas fa-language"></i></div>
+                        <h3 class="access-title">Multilingual Care</h3>
+                        <p class="access-desc">Coordinators fluent in English, Spanish, Cantonese, and Arabic support every visit.</p>
+                    </div>
+
+                    <div class="access-item">
+                        <div class="access-icon-circle"><i class="fas fa-door-closed"></i></div>
+                        <h3 class="access-title">Private Treatment Suites</h3>
+                        <p class="access-desc">Sound-insulated private treatment rooms ensure complete dignity and confidentiality.</p>
+                    </div>
+
+                    <div class="access-item">
+                        <div class="access-icon-circle"><i class="fas fa-mug-hot"></i></div>
+                        <h3 class="access-title">Tranquil Waiting Area</h3>
+                        <p class="access-desc">Complimentary hydration bar, calming acoustics, and supportive orthopedic seating.</p>
+                    </div>
+                </div>
+
+                <div class="access-facility-media">
+                    <img src="assets/images/contact-accessibility.jpg" alt="Accessible physiotherapy facility" loading="lazy">
+                </div>
+            </div>
+        </section>
+
+        <!-- ===================================================
+             SECTION 6: FREQUENTLY ASKED QUESTIONS
+             =================================================== -->
+        <section class="section" id="faq" aria-labelledby="faq-heading">
+            <div class="container">
+                <div class="section-header text-center">
+                    <span class="section-tag">FREQUENT INQUIRIES</span>
+                    <h2 class="section-title" id="faq-heading">Common Questions Before Your First Visit</h2>
+                    <p class="section-desc">
+                        Find swift answers regarding physician referrals, insurance billing, session attire, and appointment policies.
+                    </p>
+                </div>
+
+                <div class="contact-faq-wrapper">
+                    <div class="faq-accordion-item active">
+                        <button type="button" class="faq-header-btn" onclick="toggleFaqItem(this)">
+                            <span>Do I need a doctor's referral to schedule physiotherapy?</span>
+                            <i class="fas fa-chevron-down"></i>
+                        </button>
+                        <div class="faq-body-content">
+                            In most cases, no! Under Direct Access healthcare laws, patients can be directly examined and treated by a licensed Doctor of Physical Therapy without waiting for a physician's prescription. If your specific insurer requires one for billing, our team will assist you in acquiring it seamlessly.
+                        </div>
+                    </div>
+
+                    <div class="faq-accordion-item">
+                        <button type="button" class="faq-header-btn" onclick="toggleFaqItem(this)">
+                            <span>Which insurance plans do you accept, and do you direct-bill?</span>
+                            <i class="fas fa-chevron-down"></i>
+                        </button>
+                        <div class="faq-body-content">
+                            We are in-network with Medicare, Blue Cross Blue Shield, Aetna, Cigna, UnitedHealthcare, Humana, and major regional providers. We direct-bill your insurer electronically and verify all deductible co-pays beforehand.
+                        </div>
+                    </div>
+
+                    <div class="faq-accordion-item">
+                        <button type="button" class="faq-header-btn" onclick="toggleFaqItem(this)">
+                            <span>What should I wear and bring to my initial evaluation?</span>
+                            <i class="fas fa-chevron-down"></i>
+                        </button>
+                        <div class="faq-body-content">
+                            Wear comfortable, loose-fitting athletic clothing (e.g. shorts, t-shirt, supportive sneakers) that allows your therapist to easily examine the affected joint or spine. Please bring your photo ID, insurance card, and any relevant MRI or X-ray reports.
+                        </div>
+                    </div>
+
+                    <div class="faq-accordion-item">
+                        <button type="button" class="faq-header-btn" onclick="toggleFaqItem(this)">
+                            <span>What is your cancellation and rescheduling policy?</span>
+                            <i class="fas fa-chevron-down"></i>
+                        </button>
+                        <div class="faq-body-content">
+                            We ask for at least 24 hours advance notice if you need to reschedule or cancel your session. Because our therapists reserve 1-on-1 time exclusively for you, advance notice allows us to offer the slot to acute emergency patients on our waitlist.
+                        </div>
+                    </div>
+
+                    <div class="faq-accordion-item">
+                        <button type="button" class="faq-header-btn" onclick="toggleFaqItem(this)">
+                            <span>Can I choose or request a specific physical therapist?</span>
+                            <i class="fas fa-chevron-down"></i>
+                        </button>
+                        <div class="faq-body-content">
+                            Yes, absolutely. You can review all our team members on our Therapists page and request your preferred clinician by name when filling out the booking form or calling our front desk.
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===================================================
+             SECTION 7: URGENT TRIAGE & HOTLINE CTA
+             =================================================== -->
+        <section class="triage-cta-section" aria-label="Urgent injury triage support">
+            <div class="triage-cta-overlay"></div>
+            <div class="container triage-cta-inner">
+                <span class="badge badge-secondary mb-3">
+                    <i class="fas fa-triangle-exclamation"></i> Immediate Clinical Triage
+                </span>
+                <h2 class="triage-cta-title">Suffered an Acute Muscle Tear, Sprain, or Post-Op Emergency?</h2>
+                <p class="triage-cta-desc">
+                    Do not wait days in debilitating pain. Our on-call clinical triage hotline provides immediate recovery advice and reserves same-day emergency assessment slots for acute injuries.
+                </p>
+
+                <div class="triage-cta-actions">
+                    <a href="tel:18001234567" class="btn btn-secondary btn-lg">
+                        <i class="fas fa-phone mr-2"></i> Call Urgent Line: (800) 123-4567
+                    </a>
+                    <a href="dashboard.html" class="btn btn-white btn-lg">
+                        <i class="fas fa-calendar-check"></i> Patient Dashboard Portal
+                    </a>
+                </div>
+
+                <div class="triage-trust-row">
+                    <span><i class="fas fa-check-circle"></i> Rapid Triage Guidance</span>
+                    <span><i class="fas fa-check-circle"></i> Same-Day Emergency Slots</span>
+                    <span><i class="fas fa-check-circle"></i> Direct Orthopedic Coordination</span>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- FOOTER PLACEHOLDER (Populated by components.js) -->
+    <div id="footer-placeholder"></div>
+
+    <!-- SCRIPTS -->
+    <script src="components.js"></script>
+    <script>
+        function toggleFaqItem(btn) {
+            const item = btn.closest('.faq-accordion-item');
+            const isActive = item.classList.contains('active');
+            document.querySelectorAll('.faq-accordion-item').forEach(el => el.classList.remove('active'));
+            if (!isActive) {
+                item.classList.add('active');
+            }
+        }
+
+        function handleContactSubmit(e) {
+            e.preventDefault();
+            const alertBox = document.getElementById('formSuccessAlert');
+            if (alertBox) {
+                alertBox.style.display = 'flex';
+                alertBox.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+            }
+            e.target.reset();
+        }
+    </script>
+
+</body>
+</html>

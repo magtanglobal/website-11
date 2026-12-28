@@ -1,0 +1,3280 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr" id="root-html">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Home 2 — Premium | RestoraCare Physiotherapy</title>
+    <meta name="description"
+        content="Premium physiotherapy experience at RestoraCare — personalized rehabilitation programs for complete recovery.">
+    <link rel="icon" href="favicon.svg" type="image/svg+xml">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="style.css?v=51">
+    <script>(function () { try { if (localStorage.getItem('rc-dark') === '1') { document.documentElement.classList.add('dark') } if (localStorage.getItem('rc-rtl') === '1') { document.documentElement.setAttribute('dir', 'rtl') } } catch (e) { } })();</script>
+    <style>
+        /* ===================================================
+           NAVBAR CONTRAST & DARK MODE STYLES
+           =================================================== */
+        html.dark .navbar,
+        .navbar.dark {
+            background-color: rgba(17, 24, 39, 0.96) !important;
+            border-bottom: 1px solid var(--border) !important;
+            box-shadow: 0 1px 4px rgba(0, 0, 0, 0.3) !important;
+        }
+
+        html.dark .navbar.scrolled,
+        .navbar.dark.scrolled {
+            background-color: rgba(17, 24, 39, 0.92) !important;
+        }
+
+        html.dark .navbar .brand-bottom,
+        .navbar.dark .brand-bottom {
+            color: #FFFFFF !important;
+        }
+
+        html.dark .navbar .nav-link,
+        .navbar.dark .nav-link {
+            color: #F8FAFC !important;
+        }
+
+        html.dark .navbar .nav-link:hover,
+        html.dark .navbar .nav-link.active,
+        .navbar.dark .nav-link:hover,
+        .navbar.dark .nav-link.active {
+            color: var(--primary-light) !important;
+        }
+
+        html.dark .navbar .nav-link::after,
+        .navbar.dark .nav-link::after {
+            background-color: var(--primary-light) !important;
+        }
+
+        html.dark .btn-nav-dashboard,
+        .navbar.dark .btn-nav-dashboard {
+            color: var(--primary-light) !important;
+            border-color: var(--primary-light) !important;
+        }
+
+        /* ===================================================
+           HOME 2 — PREMIUM EXCLUSIVE STYLES
+           =================================================== */
+
+        /* 1. Hero Split Section & 3-Slide Carousel */
+        .hero-premium {
+            min-height: calc(100vh - 76px);
+            display: flex;
+            align-items: center;
+            background: linear-gradient(135deg, var(--bg) 0%, var(--bg-alt) 100%);
+            position: relative;
+            overflow: hidden;
+            padding: 2.75rem 0 3rem;
+        }
+
+        .hero-slider-wrapper {
+            position: relative;
+            width: 100%;
+        }
+
+        .hero-premium .hero-slider-track {
+            position: relative;
+            width: 100%;
+        }
+
+        .hero-premium .hero-slide {
+            position: relative !important;
+            inset: auto !important;
+            display: none !important;
+            width: 100% !important;
+            opacity: 0;
+            transform: translateY(10px);
+            transition: opacity 0.5s ease, transform 0.5s ease;
+        }
+
+        .hero-premium .hero-slide.active {
+            display: block !important;
+            opacity: 1 !important;
+            visibility: visible !important;
+            pointer-events: auto !important;
+            transform: translateY(0);
+            z-index: 2;
+        }
+
+        .hero-split-grid {
+            display: grid;
+            grid-template-columns: 1.1fr 0.9fr;
+            gap: 3.5rem;
+            align-items: center;
+        }
+
+        .hero-content {
+            z-index: 2;
+        }
+
+        .hero-title-premium {
+            font-size: clamp(2.35rem, 4.8vw, 3.65rem);
+            font-weight: 600;
+            line-height: 1.15;
+            letter-spacing: -0.03em;
+            color: var(--heading);
+            margin: 1.25rem 0 1.25rem;
+        }
+
+        .hero-title-premium .highlight {
+            color: var(--primary);
+            position: relative;
+            display: inline-block;
+        }
+
+        .hero-lead-text {
+            font-size: 1.125rem;
+            line-height: 1.7;
+            color: var(--text-muted);
+            margin-bottom: 2rem;
+            max-width: 580px;
+        }
+
+        .hero-cta-group {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+            margin-bottom: 2.75rem;
+        }
+
+        .hero-stat-badges {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 1.25rem;
+            padding-top: 1.75rem;
+            border-top: 1px solid var(--border);
+        }
+
+        .stat-badge-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+        }
+
+        .stat-badge-num {
+            font-size: 1.75rem;
+            font-weight: 600;
+            color: var(--primary);
+            line-height: 1.2;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 4px;
+            width: 100%;
+            text-align: center;
+        }
+
+        .stat-badge-label {
+            font-size: 0.785rem;
+            color: var(--text-muted);
+            font-weight: 500;
+            margin-top: 0.25rem;
+            text-align: center;
+            width: 100%;
+        }
+
+        /* Right Column: Split Layout Visual */
+        .hero-image-wrap {
+            position: relative;
+            z-index: 1;
+        }
+
+        .hero-split-stack {
+            display: flex;
+            flex-direction: column;
+            gap: 1.15rem;
+            position: relative;
+            width: 100%;
+        }
+
+        .hero-split-card {
+            position: relative;
+            border-radius: var(--radius-xl);
+            overflow: hidden;
+            box-shadow: 0 16px 36px -10px rgba(14, 124, 107, 0.22);
+            border: 3px solid var(--bg-card);
+            background: var(--bg-card);
+            height: 330px;
+        }
+
+        .hero-split-card img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+            transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .hero-split-card:hover img {
+            transform: scale(1.04);
+        }
+
+        /* 5-Second Carousel Controls */
+        .hero2-slider-controls {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-top: 2rem;
+            padding-top: 1.25rem;
+            border-top: 1px dashed var(--border);
+            position: relative;
+            z-index: 5;
+            width: 100%;
+        }
+
+        .hero2-slider-dots {
+            display: flex;
+            align-items: center;
+            gap: 0.85rem;
+        }
+
+        .hero2-dot {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.65rem;
+            padding: 0.55rem 1.15rem;
+            border-radius: 9999px;
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            color: var(--text-muted);
+            font-size: 0.825rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.25s ease;
+            position: relative;
+            overflow: hidden;
+            height: auto !important;
+            width: auto !important;
+        }
+
+        .hero2-dot:hover {
+            border-color: var(--primary);
+            color: var(--heading);
+        }
+
+        .hero2-dot.active {
+            border-color: var(--primary);
+            color: var(--primary);
+            background: var(--bg-card);
+            box-shadow: 0 4px 12px rgba(14, 124, 107, 0.12);
+        }
+
+        .hero2-dot-indicator {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: var(--text-muted);
+            transition: all 0.25s ease;
+            display: inline-block;
+        }
+
+        .hero2-dot.active .hero2-dot-indicator {
+            background: var(--primary);
+            box-shadow: 0 0 0 3px rgba(14, 124, 107, 0.25);
+        }
+
+        .hero2-dot-progress {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            height: 3px;
+            width: 0%;
+            background: var(--primary);
+            border-radius: 2px;
+        }
+
+        html[dir="rtl"] .hero2-dot-progress {
+            left: auto;
+            right: 0;
+        }
+
+        .hero2-dot.active .hero2-dot-progress {
+            animation: hero2DotProgress 5s linear forwards;
+        }
+
+        @keyframes hero2DotProgress {
+            0% { width: 0%; }
+            100% { width: 100%; }
+        }
+
+        .hero2-slider-arrows {
+            display: flex;
+            align-items: center;
+            gap: 0.65rem;
+            position: static !important;
+        }
+
+        .hero2-arrow-btn {
+            position: static !important;
+            top: auto !important;
+            left: auto !important;
+            right: auto !important;
+            transform: none !important;
+            width: 42px;
+            height: 42px;
+            border-radius: 50%;
+            border: 1px solid var(--border);
+            background: var(--bg-card);
+            color: var(--heading);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.25s ease;
+            font-size: 0.95rem;
+        }
+
+        .hero2-arrow-btn:hover {
+            background: var(--primary);
+            color: #FFFFFF;
+            border-color: var(--primary);
+            transform: translateY(-2px) !important;
+            box-shadow: var(--shadow-md);
+        }
+
+        .hero2-arrow-btn:focus-visible {
+            outline: 2px solid var(--primary);
+            outline-offset: 2px;
+        }
+
+        /* 2. Video Intro */
+        .video-intro-box {
+            position: relative;
+            max-width: 980px;
+            margin: 0 auto;
+            border-radius: var(--radius-xl);
+            overflow: hidden;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+            border: 2px solid var(--border);
+        }
+
+        .video-intro-box img {
+            width: 100%;
+            height: 480px;
+            object-fit: cover;
+            display: block;
+        }
+
+        .video-overlay {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(180deg, rgba(15, 23, 42, 0.2) 0%, rgba(15, 23, 42, 0.75) 100%);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 2rem;
+            text-align: center;
+        }
+
+        .video-play-btn {
+            width: 84px;
+            height: 84px;
+            border-radius: 50%;
+            background: var(--primary);
+            color: #FFFFFF;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.8rem;
+            box-shadow: 0 0 0 14px rgba(14, 124, 107, 0.35);
+            transition: all 0.3s ease;
+            cursor: pointer;
+            margin-bottom: 1.5rem;
+            padding-left: 6px;
+        }
+
+        .video-play-btn:hover {
+            transform: scale(1.1);
+            background: var(--primary-light);
+            box-shadow: 0 0 0 20px rgba(14, 124, 107, 0.45);
+        }
+
+        .video-features-row {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 1.5rem;
+            margin-top: 1.5rem;
+        }
+
+        .video-feature-tag {
+            background: rgba(255, 255, 255, 0.15);
+            backdrop-filter: blur(8px);
+            border: 1px solid rgba(255, 255, 255, 0.25);
+            color: #FFFFFF;
+            padding: 0.4rem 1rem;
+            border-radius: var(--radius-full);
+            font-size: 0.8125rem;
+            font-weight: 500;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        /* 3. Signature Treatments (Bento Grid) */
+        .bento-grid {
+            display: grid;
+            grid-template-columns: 1.25fr 1fr 1fr;
+            grid-template-rows: auto auto;
+            gap: 1.5rem;
+        }
+
+        .bento-card-main {
+            grid-column: 1 / 2;
+            grid-row: 1 / 3;
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-lg);
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            box-shadow: var(--shadow);
+            transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s ease, border-color 0.35s ease;
+        }
+
+        .bento-card-main:hover {
+            transform: translateY(-9px);
+            box-shadow: 0 28px 56px -12px rgba(15, 23, 42, 0.28), 0 0 0 1.5px var(--primary);
+            border-color: var(--primary);
+        }
+
+        .bento-main-img-wrap {
+            position: relative;
+            height: 440px;
+            overflow: hidden;
+        }
+
+        .bento-main-img-wrap img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        .bento-card-main:hover .bento-main-img-wrap img {
+            transform: scale(1.08);
+        }
+
+        .bento-badge-highlight {
+            position: absolute;
+            top: 1rem;
+            left: 1rem;
+            background: var(--secondary);
+            color: #111827;
+            font-size: 0.75rem;
+            font-weight: 600;
+            padding: 0.35rem 0.85rem;
+            border-radius: var(--radius-full);
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            transition: transform 0.35s ease, box-shadow 0.35s ease;
+        }
+
+        .bento-card-main:hover .bento-badge-highlight {
+            transform: scale(1.08) translateY(-2px);
+            box-shadow: 0 6px 18px rgba(212, 168, 83, 0.45);
+        }
+
+        .bento-main-content {
+            padding: 2rem;
+            display: flex;
+            flex-direction: column;
+            flex-grow: 1;
+        }
+
+        .bento-features-list {
+            margin: 1.25rem 0;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 0.75rem;
+            list-style: none;
+            padding: 0;
+        }
+
+        .bento-features-list li {
+            font-size: 0.875rem;
+            color: var(--text);
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .bento-features-list li i {
+            color: var(--primary);
+            font-size: 0.85rem;
+        }
+
+        .bento-main-footer {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .bento-protocol-badge {
+            font-size: 0.95rem;
+            font-weight: 700;
+            color: var(--primary);
+            white-space: nowrap;
+        }
+
+        html.dark .bento-protocol-badge {
+            color: #2DD4BF !important;
+        }
+
+        .bento-subcard {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-lg);
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s ease, border-color 0.35s ease;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .bento-subcard:hover {
+            transform: translateY(-8px) scale(1.015);
+            box-shadow: 0 20px 42px -10px rgba(18, 153, 127, 0.24);
+            border-color: var(--primary-light);
+        }
+
+        .bento-subcard-img {
+            height: 220px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .bento-subcard-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        .bento-subcard:hover .bento-subcard-img img {
+            transform: scale(1.1);
+        }
+
+        .bento-subcard-body {
+            padding: 1.25rem 1.5rem;
+            display: flex;
+            flex-direction: column;
+            flex-grow: 1;
+        }
+
+        .bento-subcard-title {
+            font-size: 1.15rem;
+            font-weight: 600;
+            color: var(--heading);
+            margin-bottom: 0.5rem;
+            transition: color 0.3s ease;
+        }
+
+        .bento-subcard:hover .bento-subcard-title {
+            color: var(--primary);
+        }
+
+        .bento-subcard-desc {
+            font-size: 0.875rem;
+            color: var(--text-muted);
+            line-height: 1.5;
+            margin-bottom: 1rem;
+        }
+
+        .bento-subcard-link {
+            margin-top: auto;
+            color: var(--primary);
+            font-weight: 600;
+            font-size: 0.875rem;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.4rem;
+            text-decoration: none;
+            transition: color 0.3s ease, gap 0.3s ease;
+        }
+
+        .bento-subcard-link:hover {
+            color: var(--primary-light);
+            gap: 0.75rem;
+        }
+
+        /* 4. Expertise Showcase Grid Layout (Side Scroll Removed) */
+        .showcase-scroll-wrapper {
+            position: relative;
+            margin-top: 1.5rem;
+        }
+
+        .showcase-scroll-container {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1.75rem;
+            padding: 0;
+            overflow-x: visible;
+        }
+
+        @media (max-width: 1024px) {
+            .showcase-scroll-container {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 640px) {
+            .showcase-scroll-container {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .showcase-card {
+            width: 100%;
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-lg);
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s ease, border-color 0.35s ease;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .showcase-card:hover {
+            transform: translateY(-8px) scale(1.015);
+            box-shadow: 0 24px 48px -10px rgba(15, 23, 42, 0.26);
+            border-color: var(--primary-light);
+        }
+
+        .showcase-card-img {
+            height: 270px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .showcase-card-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        .showcase-card:hover .showcase-card-img img {
+            transform: scale(1.12);
+            filter: saturate(1.08);
+        }
+
+        .showcase-tag {
+            position: absolute;
+            bottom: 0.75rem;
+            left: 0.75rem;
+            background: rgba(15, 23, 42, 0.85);
+            backdrop-filter: blur(4px);
+            color: #FFFFFF;
+            font-size: 0.75rem;
+            font-weight: 600;
+            padding: 0.25rem 0.7rem;
+            border-radius: var(--radius-full);
+            transition: all 0.35s ease;
+        }
+
+        .showcase-card:hover .showcase-tag {
+            background: var(--primary);
+            transform: translateY(-3px) scale(1.05);
+            box-shadow: 0 6px 16px rgba(0, 0, 0, 0.35);
+        }
+
+        .showcase-card-body {
+            padding: 1.5rem;
+            display: flex;
+            flex-direction: column;
+            flex-grow: 1;
+        }
+
+        .showcase-controls {
+            display: flex;
+            justify-content: flex-end;
+            gap: 0.75rem;
+            margin-bottom: 1rem;
+        }
+
+        .showcase-nav-btn {
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            border: 1px solid var(--border);
+            background: var(--bg-card);
+            color: var(--heading);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .showcase-nav-btn:hover {
+            background: var(--primary);
+            color: #FFFFFF;
+            border-color: var(--primary);
+        }
+
+        /* 5. Recovery Timeline (Vertical Alternating) */
+        .timeline-vertical {
+            position: relative;
+            max-width: 940px;
+            margin: 2rem auto 0;
+            padding: 2rem 0;
+        }
+
+        .timeline-vertical::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            bottom: 0;
+            left: 50%;
+            width: 3px;
+            background: linear-gradient(180deg, var(--primary) 0%, var(--secondary) 100%);
+            transform: translateX(-50%);
+            border-radius: 3px;
+        }
+
+        .timeline-milestone {
+            position: relative;
+            margin-bottom: 3.5rem;
+            width: 50%;
+        }
+
+        .timeline-milestone:nth-child(odd) {
+            left: 0;
+            padding-right: 3.5rem;
+            text-align: right;
+        }
+
+        .timeline-milestone:nth-child(even) {
+            left: 50%;
+            padding-left: 3.5rem;
+            text-align: left;
+        }
+
+        .timeline-node {
+            position: absolute;
+            top: 1.5rem;
+            width: 46px;
+            height: 46px;
+            border-radius: 50%;
+            background: var(--bg-card);
+            border: 4px solid var(--primary);
+            box-shadow: 0 0 0 6px var(--primary-50);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 600;
+            font-size: 0.875rem;
+            color: var(--primary);
+            z-index: 2;
+        }
+
+        html.dark .timeline-node {
+            box-shadow: 0 0 0 6px rgba(18, 153, 127, 0.25);
+        }
+
+        .timeline-milestone:nth-child(odd) .timeline-node {
+            right: -23px;
+        }
+
+        .timeline-milestone:nth-child(even) .timeline-node {
+            left: -23px;
+        }
+
+        .timeline-milestone {
+            transition: transform 0.4s ease;
+        }
+
+        .timeline-node {
+            transition: transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1), background 0.35s ease, box-shadow 0.35s ease;
+        }
+
+        .timeline-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-lg);
+            padding: 1.75rem;
+            box-shadow: var(--shadow);
+            position: relative;
+            transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s ease, border-color 0.35s ease;
+        }
+
+        .timeline-milestone:nth-child(odd) .timeline-card:hover {
+            transform: translateX(10px) translateY(-5px);
+            border-left: 4px solid var(--primary);
+            box-shadow: 0 18px 38px -8px rgba(18, 153, 127, 0.24);
+        }
+
+        .timeline-milestone:nth-child(even) .timeline-card:hover {
+            transform: translateX(-10px) translateY(-5px);
+            border-right: 4px solid var(--primary);
+            box-shadow: 0 18px 38px -8px rgba(18, 153, 127, 0.24);
+        }
+
+        .timeline-milestone:hover .timeline-node {
+            transform: scale(1.22);
+            background: var(--primary);
+            color: #FFFFFF;
+            box-shadow: 0 0 0 8px rgba(18, 153, 127, 0.3);
+            border-color: #FFFFFF;
+        }
+
+        .timeline-img-wrap {
+            height: 250px;
+            border-radius: var(--radius);
+            overflow: hidden;
+            margin-bottom: 1.25rem;
+        }
+
+        .timeline-img-wrap img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        .timeline-card:hover .timeline-img-wrap img {
+            transform: scale(1.07);
+        }
+
+        .timeline-card:hover .timeline-metric {
+            background: var(--primary);
+            color: #FFFFFF;
+            transform: scale(1.05);
+            transition: all 0.3s ease;
+        }
+
+        .timeline-step-tag {
+            font-size: 0.75rem;
+            font-weight: 600;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            color: var(--secondary-dark);
+            margin-bottom: 0.35rem;
+        }
+
+        html.dark .timeline-step-tag {
+            color: var(--secondary-light);
+        }
+
+        .timeline-title {
+            font-size: 1.25rem;
+            font-weight: 600;
+            color: var(--heading);
+            margin-bottom: 0.5rem;
+        }
+
+        .timeline-desc {
+            font-size: 0.875rem;
+            color: var(--text-muted);
+            line-height: 1.6;
+            margin-bottom: 1rem;
+        }
+
+        .timeline-metric {
+            display: inline-block;
+            background: var(--primary-50);
+            color: var(--primary);
+            font-size: 0.8125rem;
+            font-weight: 600;
+            padding: 0.35rem 0.85rem;
+            border-radius: var(--radius-full);
+        }
+
+        html.dark .timeline-metric {
+            background: rgba(18, 153, 127, 0.15);
+            color: var(--primary-light);
+        }
+
+        /* 6. Client Results & Progress Bars */
+        .results-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2rem;
+            margin-top: 1.5rem;
+        }
+
+        .result-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-lg);
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s ease, border-color 0.35s ease;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .result-card:hover {
+            transform: translateY(-9px);
+            border-color: var(--primary);
+            box-shadow: 0 22px 45px -10px rgba(18, 153, 127, 0.28), 0 0 0 1px rgba(18, 153, 127, 0.25);
+        }
+
+        .result-img-box {
+            position: relative;
+            height: 320px;
+            overflow: hidden;
+        }
+
+        .result-img-box img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: center 20%;
+            transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        .result-card:hover .result-img-box img {
+            transform: scale(1.09);
+        }
+
+        .result-badge {
+            position: absolute;
+            top: 1rem;
+            right: 1rem;
+            background: rgba(14, 124, 107, 0.9);
+            color: #FFFFFF;
+            font-size: 0.75rem;
+            font-weight: 600;
+            padding: 0.3rem 0.8rem;
+            border-radius: var(--radius-full);
+            backdrop-filter: blur(4px);
+            transition: transform 0.35s ease, background 0.35s ease, box-shadow 0.35s ease;
+        }
+
+        .result-card:hover .result-badge {
+            transform: scale(1.08) translateY(-2px);
+            background: var(--primary);
+            box-shadow: 0 6px 16px rgba(14, 124, 107, 0.5);
+        }
+
+        .result-body {
+            padding: 1.75rem;
+            display: flex;
+            flex-direction: column;
+            flex-grow: 1;
+        }
+
+        .result-patient-name {
+            font-size: 1.15rem;
+            font-weight: 600;
+            color: var(--heading);
+        }
+
+        .result-condition {
+            font-size: 0.8125rem;
+            color: var(--primary);
+            font-weight: 600;
+            margin-bottom: 1.25rem;
+        }
+
+        .result-bars-wrap {
+            margin-bottom: 1.25rem;
+            display: flex;
+            flex-direction: column;
+            gap: 0.85rem;
+        }
+
+        .bar-label-group {
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.8125rem;
+            font-weight: 600;
+            color: var(--heading);
+            margin-bottom: 0.3rem;
+        }
+
+        .progress-track {
+            width: 100%;
+            height: 8px;
+            background: var(--border-light);
+            border-radius: 4px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            border-radius: 4px;
+            background: linear-gradient(90deg, var(--primary) 0%, var(--primary-light) 100%);
+            transition: width 1.2s ease-in-out, filter 0.35s ease;
+        }
+
+        .result-card:hover .progress-fill {
+            filter: brightness(1.22) drop-shadow(0 0 6px rgba(18, 153, 127, 0.6));
+        }
+
+        .result-quote {
+            margin-top: auto;
+            font-style: italic;
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            border-left: 3px solid var(--secondary);
+            padding-left: 0.75rem;
+            transition: border-color 0.35s ease, color 0.35s ease, transform 0.35s ease;
+        }
+
+        .result-card:hover .result-quote {
+            border-left-color: var(--primary);
+            color: var(--heading);
+            transform: translateX(3px);
+        }
+
+        /* 8. Awards & Recognition Grid */
+        .awards-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1.5rem;
+            margin-top: 2rem;
+        }
+
+        .award-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-lg);
+            padding: 2rem;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            box-shadow: var(--shadow);
+            position: relative;
+            overflow: hidden;
+            transition: transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.35s ease, border-color 0.35s ease;
+        }
+
+        .award-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: linear-gradient(90deg, transparent, var(--secondary), transparent);
+            opacity: 0;
+            transform: scaleX(0.4);
+            transition: opacity 0.4s ease, transform 0.4s ease;
+        }
+
+        .award-card:hover {
+            transform: translateY(-8px) scale(1.02);
+            border-color: rgba(212, 168, 83, 0.65);
+            box-shadow: 0 20px 40px -8px rgba(212, 168, 83, 0.3), 0 0 0 1px rgba(212, 168, 83, 0.25);
+        }
+
+        .award-card:hover::before {
+            opacity: 1;
+            transform: scaleX(1);
+        }
+
+        .award-icon-wrap {
+            width: 64px;
+            height: 64px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, rgba(212, 168, 83, 0.2) 0%, rgba(212, 168, 83, 0.05) 100%);
+            border: 1.5px solid var(--secondary);
+            color: var(--secondary-dark);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.75rem;
+            margin-bottom: 1.25rem;
+            transition: transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1), background 0.35s ease, box-shadow 0.35s ease;
+        }
+
+        html.dark .award-icon-wrap {
+            color: var(--secondary-light);
+        }
+
+        .award-card:hover .award-icon-wrap {
+            transform: scale(1.18) rotate(10deg);
+            background: linear-gradient(135deg, rgba(212, 168, 83, 0.38) 0%, rgba(212, 168, 83, 0.15) 100%);
+            box-shadow: 0 8px 22px rgba(212, 168, 83, 0.35);
+        }
+
+        .award-title {
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: var(--heading);
+            margin-bottom: 0.35rem;
+            transition: color 0.3s ease;
+        }
+
+        .award-card:hover .award-title {
+            color: var(--secondary-dark);
+        }
+
+        html.dark .award-card:hover .award-title {
+            color: var(--secondary-light);
+        }
+
+        .award-issuer {
+            font-size: 0.8125rem;
+            font-weight: 600;
+            color: var(--primary);
+            margin-bottom: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+
+        .award-desc {
+            font-size: 0.875rem;
+            color: var(--text-muted);
+            line-height: 1.5;
+        }
+
+        /* 9. Newsletter / Community Split */
+        .community-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-xl);
+            overflow: hidden;
+            box-shadow: var(--shadow-lg);
+            display: grid;
+            grid-template-columns: 1fr 1.2fr;
+        }
+
+        .community-img-wrap {
+            position: relative;
+            height: 100%;
+            min-height: 420px;
+        }
+
+        .community-img-wrap img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+
+        .community-img-overlay {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(180deg, rgba(0, 0, 0, 0) 0%, rgba(8, 25, 22, 0.2) 35%, rgba(6, 20, 18, 0.82) 70%, rgba(4, 15, 13, 0.96) 100%);
+            display: flex;
+            align-items: flex-end;
+            padding: 2.5rem;
+        }
+
+        .community-img-text {
+            color: #FFFFFF;
+            position: relative;
+            z-index: 2;
+            text-shadow: 0 2px 8px rgba(0, 0, 0, 0.4);
+        }
+
+        .community-form-wrap {
+            padding: 3.5rem;
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+            justify-content: center;
+        }
+
+        .community-checklist {
+            list-style: none;
+            padding: 0;
+            margin: 1.5rem 0 2rem;
+            display: flex;
+            flex-direction: column;
+            gap: 0.75rem;
+        }
+
+        .community-checklist li {
+            font-size: 0.9375rem;
+            color: var(--text);
+            display: flex;
+            align-items: center;
+            gap: 0.65rem;
+        }
+
+        .community-checklist li i {
+            color: var(--primary);
+        }
+
+        .community-cta-group {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+            margin-top: 0.5rem;
+        }
+
+        /* 10. Testimonials Spotlight */
+        .spotlight-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-xl);
+            padding: 3.5rem;
+            box-shadow: var(--shadow-lg);
+            position: relative;
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        .spotlight-quote-icon {
+            font-size: 3.5rem;
+            color: rgba(212, 168, 83, 0.25);
+            line-height: 1;
+            margin-bottom: 1rem;
+        }
+
+        .spotlight-stars {
+            color: var(--secondary);
+            font-size: 1.25rem;
+            margin-bottom: 1.5rem;
+            display: flex;
+            gap: 0.35rem;
+        }
+
+        .spotlight-quote-text {
+            font-size: 1.45rem;
+            line-height: 1.6;
+            color: var(--heading);
+            font-weight: 500;
+            margin-bottom: 2.25rem;
+            transition: opacity 0.3s ease;
+            min-height: calc(1.45rem * 1.6 * 4);
+        }
+
+        .spotlight-author-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            border-top: 1px solid var(--border);
+            padding-top: 2rem;
+        }
+
+        .spotlight-author-info {
+            display: flex;
+            align-items: center;
+            gap: 1.25rem;
+        }
+
+        .spotlight-author-img {
+            width: 72px;
+            height: 72px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 3px solid var(--primary);
+        }
+
+        .spotlight-author-name {
+            font-size: 1.15rem;
+            font-weight: 600;
+            color: var(--heading);
+        }
+
+        .spotlight-author-role {
+            font-size: 0.875rem;
+            color: var(--text-muted);
+        }
+
+        .spotlight-treatment-tag {
+            font-size: 0.8125rem;
+            color: var(--primary);
+            font-weight: 600;
+            margin-top: 0.2rem;
+        }
+
+        .spotlight-nav {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .spotlight-btn {
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            border: 1px solid var(--border);
+            background: var(--bg-surface);
+            color: var(--heading);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .spotlight-btn:hover {
+            background: var(--primary);
+            color: #FFFFFF;
+            border-color: var(--primary);
+        }
+
+        /* 11. Contact Preview Split */
+        .contact-preview-grid {
+            display: grid;
+            grid-template-columns: 1fr 1.15fr;
+            gap: 2.5rem;
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-xl);
+            overflow: hidden;
+            box-shadow: var(--shadow-lg);
+        }
+
+        .contact-map-col {
+            position: relative;
+            min-height: 480px;
+        }
+
+        .contact-map-col img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+
+        .contact-map-overlay {
+            position: absolute;
+            bottom: 2rem;
+            left: 2rem;
+            right: 2rem;
+            background: rgba(255, 255, 255, 0.94);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.6);
+            border-radius: var(--radius-lg);
+            padding: 1.5rem;
+            box-shadow: var(--shadow-lg);
+        }
+
+        html.dark .contact-map-overlay {
+            background: rgba(31, 41, 55, 0.94);
+            border-color: rgba(55, 65, 81, 0.8);
+        }
+
+        .contact-info-badge {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            margin-bottom: 0.75rem;
+            font-size: 0.875rem;
+            color: var(--text);
+        }
+
+        .contact-info-badge i {
+            color: var(--primary);
+            font-size: 1rem;
+            width: 20px;
+            text-align: center;
+        }
+
+        .contact-form-col {
+            padding: 3rem 3rem 3rem 1.5rem;
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+            justify-content: center;
+        }
+
+        .contact-form-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1.25rem;
+            margin-top: 1.5rem;
+        }
+
+        .contact-form-full {
+            grid-column: 1 / 3;
+        }
+
+        .form-group-custom label {
+            display: block;
+            font-size: 0.8125rem;
+            font-weight: 600;
+            color: var(--heading);
+            margin-bottom: 0.4rem;
+        }
+
+        .form-input-custom {
+            width: 100%;
+            padding: 0.75rem 1rem;
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            background: var(--bg-surface);
+            color: var(--text);
+            font-size: 0.9375rem;
+            transition: border-color 0.2s ease;
+        }
+
+        .form-input-custom:focus {
+            outline: none;
+            border-color: var(--primary);
+            background: var(--bg);
+        }
+
+        /* RTL Adjustments */
+        html[dir="rtl"] .hero-title-premium .highlight::after {
+            right: 0;
+            left: auto;
+        }
+
+        html[dir="rtl"] .timeline-vertical::before {
+            right: 50%;
+            left: auto;
+            transform: translateX(50%);
+        }
+
+        html[dir="rtl"] .timeline-milestone:nth-child(odd) {
+            right: 0;
+            left: auto;
+            padding-left: 3.5rem;
+            padding-right: 0;
+            text-align: left;
+        }
+
+        html[dir="rtl"] .timeline-milestone:nth-child(even) {
+            right: 50%;
+            left: auto;
+            padding-right: 3.5rem;
+            padding-left: 0;
+            text-align: right;
+        }
+
+        html[dir="rtl"] .timeline-milestone:nth-child(odd) .timeline-node {
+            left: -23px;
+            right: auto;
+        }
+
+        html[dir="rtl"] .timeline-milestone:nth-child(even) .timeline-node {
+            right: -23px;
+            left: auto;
+        }
+
+        html[dir="rtl"] .result-quote {
+            border-right: 3px solid var(--secondary);
+            border-left: none;
+            padding-right: 0.75rem;
+            padding-left: 0;
+        }
+
+        html[dir="rtl"] .contact-form-col {
+            padding: 3rem 1.5rem 3rem 3rem;
+        }
+
+        /* Responsive Breakpoints */
+        @media (max-width: 1024px) {
+            .hero-premium {
+                padding: 3.5rem 0 !important;
+            }
+
+            .hero-premium .hero-split-grid {
+                grid-template-columns: 1fr !important;
+                gap: 2.5rem !important;
+                text-align: center !important;
+            }
+
+            .hero-premium .hero-content {
+                display: flex !important;
+                flex-direction: column !important;
+                align-items: center !important;
+                text-align: center !important;
+                width: 100% !important;
+                max-width: 820px !important;
+                margin-left: auto !important;
+                margin-right: auto !important;
+            }
+
+            .hero-premium .hero-content .section-tag,
+            .hero-premium .hero-content .section-tag-gold {
+                align-self: center !important;
+                margin-left: auto !important;
+                margin-right: auto !important;
+                display: inline-flex !important;
+            }
+
+            .hero-premium .hero-title-premium {
+                text-align: center !important;
+                margin-left: auto !important;
+                margin-right: auto !important;
+                width: 100% !important;
+                max-width: 820px !important;
+            }
+
+            .hero-premium .hero-lead-text {
+                text-align: center !important;
+                margin-left: auto !important;
+                margin-right: auto !important;
+                max-width: 680px !important;
+                width: 100% !important;
+            }
+
+            .hero-premium .hero-cta-group {
+                justify-content: center !important;
+                align-items: center !important;
+                margin-left: auto !important;
+                margin-right: auto !important;
+                width: 100% !important;
+            }
+
+            .hero-premium .hero-stat-badges {
+                margin-left: auto !important;
+                margin-right: auto !important;
+                max-width: 760px !important;
+                width: 100% !important;
+                justify-content: center !important;
+            }
+
+            .hero-premium .hero-stat-badges .stat-badge-item,
+            .hero-stat-badges .stat-badge-item {
+                align-items: center !important;
+                text-align: center !important;
+            }
+
+            .hero-premium .hero-stat-badges .stat-badge-num,
+            .hero-stat-badges .stat-badge-num {
+                justify-content: center !important;
+                text-align: center !important;
+                width: 100% !important;
+            }
+
+            .hero-premium .hero-stat-badges .stat-badge-label,
+            .hero-stat-badges .stat-badge-label {
+                text-align: center !important;
+                width: 100% !important;
+            }
+
+            .hero-premium .hero-image-wrap {
+                max-width: 720px !important;
+                margin: 0 auto !important;
+                width: 100% !important;
+            }
+
+            .hero-split-stack {
+                max-width: 680px !important;
+                margin: 0 auto !important;
+            }
+
+            .hero-split-card {
+                height: 380px !important;
+            }
+
+            .hero-slider-controls,
+            .hero2-slider-controls {
+                flex-direction: column !important;
+                gap: 1.25rem !important;
+                align-items: center !important;
+                justify-content: center !important;
+            }
+
+            .hero-image-card img {
+                height: 420px;
+            }
+
+            .bento-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+
+            .bento-card-main {
+                grid-column: 1 / 3;
+                grid-row: auto;
+            }
+
+            .bento-main-img-wrap {
+                height: 440px !important;
+            }
+
+            .showcase-card-img {
+                height: 270px !important;
+            }
+
+            .timeline-img-wrap {
+                height: 250px !important;
+            }
+
+            .results-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .result-img-box {
+                height: 440px !important;
+            }
+
+            .awards-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+
+            .community-card {
+                grid-template-columns: 1fr;
+            }
+
+            .community-img-wrap {
+                min-height: 280px;
+            }
+
+            .community-form-wrap {
+                padding: 3.5rem 2rem !important;
+                align-items: center !important;
+                text-align: center !important;
+                display: flex !important;
+                flex-direction: column !important;
+            }
+
+            .community-form-wrap .section-tag,
+            .community-form-wrap .section-tag-gold {
+                align-self: center !important;
+                margin-left: auto !important;
+                margin-right: auto !important;
+                display: inline-flex !important;
+            }
+
+            .community-form-wrap h2 {
+                text-align: center !important;
+                margin-left: auto !important;
+                margin-right: auto !important;
+                max-width: 720px !important;
+                width: 100% !important;
+            }
+
+            .community-form-wrap p {
+                text-align: center !important;
+                margin-left: auto !important;
+                margin-right: auto !important;
+                max-width: 680px !important;
+                width: 100% !important;
+            }
+
+            .community-checklist {
+                align-items: flex-start !important;
+                text-align: left !important;
+                margin-left: auto !important;
+                margin-right: auto !important;
+                width: fit-content !important;
+                max-width: 580px !important;
+            }
+
+            html[dir="rtl"] .community-checklist {
+                text-align: right !important;
+            }
+
+            .community-cta-group {
+                justify-content: center !important;
+                align-items: center !important;
+                margin-left: auto !important;
+                margin-right: auto !important;
+                width: 100% !important;
+            }
+
+            .contact-preview-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .contact-form-col {
+                padding: 2.5rem;
+            }
+
+            .pricing-grid {
+                grid-template-columns: repeat(2, 1fr) !important;
+                gap: 1.5rem !important;
+                max-width: 860px !important;
+                margin-left: auto !important;
+                margin-right: auto !important;
+            }
+
+            .pricing-grid > :last-child:nth-child(odd) {
+                grid-column: 1 / -1 !important;
+                max-width: calc(50% - 0.75rem) !important;
+                width: 100% !important;
+                justify-self: center !important;
+                margin-left: auto !important;
+                margin-right: auto !important;
+            }
+
+            .pricing-card.popular {
+                transform: none !important;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .hero-stat-badges {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .bento-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .bento-card-main {
+                grid-column: 1;
+            }
+
+            .bento-main-img-wrap {
+                height: 320px !important;
+            }
+
+            .showcase-card-img {
+                height: 240px !important;
+            }
+
+            .timeline-img-wrap {
+                height: 230px !important;
+            }
+
+            .result-img-box {
+                height: 420px !important;
+            }
+
+            .timeline-vertical::before {
+                left: 24px;
+            }
+
+            .timeline-milestone {
+                width: 100%;
+                left: 0 !important;
+                padding-left: 60px !important;
+                padding-right: 0 !important;
+                text-align: left !important;
+            }
+
+            html[dir="rtl"] .timeline-vertical::before {
+                right: 24px;
+                left: auto;
+            }
+
+            html[dir="rtl"] .timeline-milestone {
+                padding-right: 60px !important;
+                padding-left: 0 !important;
+                text-align: right !important;
+            }
+
+            .timeline-node {
+                left: 0 !important;
+                right: auto !important;
+            }
+
+            html[dir="rtl"] .timeline-node {
+                right: 0 !important;
+                left: auto !important;
+            }
+
+            .community-cta-group {
+                flex-direction: column;
+            }
+
+            .spotlight-card {
+                padding: 2rem;
+            }
+
+            .spotlight-author-row {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 1.5rem;
+            }
+
+            .contact-form-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .contact-form-full {
+                grid-column: 1;
+            }
+        }
+
+        #contact-preview {
+            padding-bottom: 2rem !important;
+        }
+
+        @media (max-width: 575px) {
+            .awards-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .pricing-grid {
+                grid-template-columns: 1fr !important;
+                max-width: 480px !important;
+                margin-left: auto !important;
+                margin-right: auto !important;
+            }
+
+            .pricing-grid > :last-child:nth-child(odd) {
+                grid-column: auto !important;
+                max-width: 100% !important;
+                justify-self: stretch !important;
+            }
+
+            .community-form-wrap {
+                padding: 2.25rem 1.25rem !important;
+            }
+
+            .community-checklist {
+                width: 100% !important;
+                max-width: 100% !important;
+            }
+
+            .community-checklist li {
+                align-items: flex-start !important;
+            }
+
+            .community-checklist li i {
+                margin-top: 0.2rem !important;
+                flex-shrink: 0 !important;
+            }
+
+            .community-checklist li span {
+                flex: 1 !important;
+                word-break: break-word !important;
+            }
+
+            .community-cta-group {
+                flex-direction: column !important;
+                width: 100% !important;
+            }
+
+            .community-cta-group .btn {
+                width: 100% !important;
+            }
+
+            .hero-split-card {
+                height: 240px !important;
+            }
+
+            .hero-slider-dots,
+            .hero2-slider-dots {
+                flex-wrap: wrap !important;
+                justify-content: center !important;
+                gap: 0.5rem !important;
+            }
+
+            .hero-dot,
+            .hero2-dot {
+                padding: 0.4rem 0.75rem !important;
+                font-size: 0.75rem !important;
+            }
+
+            .bento-main-content {
+                padding: 1.25rem 1rem !important;
+            }
+
+            .bento-features-list {
+                grid-template-columns: 1fr !important;
+                gap: 0.5rem !important;
+            }
+
+            .bento-main-footer {
+                display: flex !important;
+                flex-direction: column !important;
+                align-items: stretch !important;
+                gap: 0.75rem !important;
+            }
+
+            .bento-main-footer .bento-protocol-badge {
+                text-align: center !important;
+                white-space: normal !important;
+                font-size: 0.95rem !important;
+            }
+
+            .bento-main-footer .btn {
+                width: 100% !important;
+                justify-content: center !important;
+            }
+
+            .result-img-box {
+                height: 290px !important;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Global Navigation Placeholder -->
+    <div id="navbar-placeholder"></div>
+
+    <main>
+        <!-- ============================================================
+             SECTION 1: HERO — ASYMMETRIC SPLIT SCREEN (PREMIUM)
+             ============================================================ -->
+        <section class="hero-premium" id="hero-premium" aria-label="RestoraCare Elite Highlights Carousel">
+            <div class="container">
+                <div class="hero-slider-wrapper">
+                    <!-- Slider Track -->
+                    <div class="hero-slider-track" id="heroSliderTrack">
+
+                        <!-- SLIDE 1: Private Suites & Elite Care -->
+                        <div class="hero-slide active" data-slide-index="0" role="group" aria-roledescription="slide" aria-label="Slide 1 of 3: Elite Rehabilitation">
+                            <div class="hero-split-grid">
+                                <!-- Left: Content -->
+                                <div class="hero-content">
+                                    <span class="section-tag section-tag-gold">
+                                        <i class="fas fa-crown"></i> RestoraCare Elite Rehabilitation
+                                    </span>
+                                    <h1 class="hero-title-premium">
+                                        Transform Your <span class="highlight">Recovery</span> with World-Class Care
+                                    </h1>
+                                    <p class="hero-lead-text">
+                                        Experience high-performance physiotherapy designed for athletes, executives, and individuals
+                                        seeking rapid, lasting recovery. State-of-the-art facilities, private therapy suites, and
+                                        evidence-based clinical protocols.
+                                    </p>
+                                    <div class="hero-cta-group">
+                                        <a href="contact.html" class="btn btn-primary btn-lg">
+                                            <i class="fas fa-calendar-check"></i> Book VIP Consultation
+                                        </a>
+                                        <a href="#signature-treatments" class="btn btn-outline btn-lg">
+                                            <i class="fas fa-compass"></i> Explore Treatments
+                                        </a>
+                                    </div>
+                                    <div class="hero-stat-badges">
+                                        <div class="stat-badge-item">
+                                            <div class="stat-badge-num">
+                                                <span data-count="98" data-suffix="%">98%</span>
+                                            </div>
+                                            <span class="stat-badge-label">Recovery Rate</span>
+                                        </div>
+                                        <div class="stat-badge-item">
+                                            <div class="stat-badge-num">
+                                                <span data-count="15" data-suffix="k+">15k+</span>
+                                            </div>
+                                            <span class="stat-badge-label">Patients Restored</span>
+                                        </div>
+                                        <div class="stat-badge-item">
+                                            <div class="stat-badge-num">
+                                                <span>24/7</span>
+                                            </div>
+                                            <span class="stat-badge-label">Dedicated Support</span>
+                                        </div>
+                                        <div class="stat-badge-item">
+                                            <div class="stat-badge-num" style="color: var(--secondary);">
+                                                <span>4.95</span><i class="fas fa-star" style="font-size: 1rem;"></i>
+                                            </div>
+                                            <span class="stat-badge-label">Verified Patient Rating</span>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Right: Split Visual (Top: New Consultation Image, Bottom: Private Suite) -->
+                                <div class="hero-image-wrap">
+                                    <div class="hero-split-stack">
+                                        <!-- Top Split Card -->
+                                        <div class="hero-split-card hero-split-top">
+                                            <img src="assets/images/hero2-split-consult.jpg" alt="1-on-1 Specialist Consultation in Private Suite" loading="eager">
+                                        </div>
+
+                                        <!-- Bottom Split Card -->
+                                        <div class="hero-split-card hero-split-bottom">
+                                            <img src="assets/images/hero2-split-treatment.jpg" alt="1-on-1 Specialist Joint Mobility Rehabilitation in Private Suite" loading="eager">
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- SLIDE 2: Sports Medicine & Biomechanics -->
+                        <div class="hero-slide" data-slide-index="1" role="group" aria-roledescription="slide" aria-label="Slide 2 of 3: Sports Medicine">
+                            <div class="hero-split-grid">
+                                <!-- Left: Content -->
+                                <div class="hero-content">
+                                    <span class="section-tag section-tag-gold">
+                                        <i class="fas fa-running"></i> High-Performance Sports Medicine
+                                    </span>
+                                    <h1 class="hero-title-premium">
+                                        Restore Peak <span class="highlight">Performance</span> with Precision Science
+                                    </h1>
+                                    <p class="hero-lead-text">
+                                        Accelerate athletic return with 3D kinematic motion analysis, eccentric force-plate loading,
+                                        and personalized return-to-sport protocols trusted by competitive collegiate and professional athletes.
+                                    </p>
+                                    <div class="hero-cta-group">
+                                        <a href="contact.html" class="btn btn-primary btn-lg">
+                                            <i class="fas fa-running"></i> Book Sports Assessment
+                                        </a>
+                                        <a href="services.html" class="btn btn-outline btn-lg">
+                                            <i class="fas fa-tachometer-alt"></i> Biomechanical Lab
+                                        </a>
+                                    </div>
+                                    <div class="hero-stat-badges">
+                                        <div class="stat-badge-item">
+                                            <div class="stat-badge-num">
+                                                <span>3D</span>
+                                            </div>
+                                            <span class="stat-badge-label">Motion Capture</span>
+                                        </div>
+                                        <div class="stat-badge-item">
+                                            <div class="stat-badge-num">
+                                                <span>40%</span>
+                                            </div>
+                                            <span class="stat-badge-label">Faster Recovery</span>
+                                        </div>
+                                        <div class="stat-badge-item">
+                                            <div class="stat-badge-num">
+                                                <span>Force</span>
+                                            </div>
+                                            <span class="stat-badge-label">Plate Diagnostics</span>
+                                        </div>
+                                        <div class="stat-badge-item">
+                                            <div class="stat-badge-num" style="color: var(--secondary);">
+                                                <span>Zero</span><i class="fas fa-shield-alt" style="font-size: 1rem;"></i>
+                                            </div>
+                                            <span class="stat-badge-label">Re-Injury Focus</span>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Right: Split Visual (Top: Motion Capture Gait, Bottom: Sports Rehab Training) -->
+                                <div class="hero-image-wrap">
+                                    <div class="hero-split-stack">
+                                        <!-- Top Split Card -->
+                                        <div class="hero-split-card hero-split-top">
+                                            <img src="assets/images/hero2-split-sports-motion.jpg" alt="3D Kinematic Motion Capture and Gait Screening" loading="lazy">
+                                        </div>
+
+                                        <!-- Bottom Split Card -->
+                                        <div class="hero-split-card hero-split-bottom">
+                                            <img src="assets/images/hero2-split-sports-rehab.jpg" alt="Functional Athletic Rehabilitation and Kinetic Loading" loading="lazy">
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- SLIDE 3: Robotic Spine & Neurological Care -->
+                        <div class="hero-slide" data-slide-index="2" role="group" aria-roledescription="slide" aria-label="Slide 3 of 3: Robotic Spine & Neuro Care">
+                            <div class="hero-split-grid">
+                                <!-- Left: Content -->
+                                <div class="hero-content">
+                                    <span class="section-tag section-tag-gold">
+                                        <i class="fas fa-brain"></i> Robotic Spine & Neurological Care
+                                    </span>
+                                    <h1 class="hero-title-premium">
+                                        Pioneering <span class="highlight">Non-Surgical</span> Spinal & Neuro Care
+                                    </h1>
+                                    <p class="hero-lead-text">
+                                        Targeted motorized spinal decompression, neuroplasticity motor retraining, and computerized
+                                        neuromuscular re-education to eliminate chronic pain and restore independent daily vitality.
+                                    </p>
+                                    <div class="hero-cta-group">
+                                        <a href="contact.html" class="btn btn-primary btn-lg">
+                                            <i class="fas fa-microscope"></i> Schedule Spinal Scan
+                                        </a>
+                                        <a href="services.html" class="btn btn-outline btn-lg">
+                                            <i class="fas fa-dna"></i> Neuro Protocols
+                                        </a>
+                                    </div>
+                                    <div class="hero-stat-badges">
+                                        <div class="stat-badge-item">
+                                            <div class="stat-badge-num">
+                                                <span>94%</span>
+                                            </div>
+                                            <span class="stat-badge-label">Non-Surgical Relief</span>
+                                        </div>
+                                        <div class="stat-badge-item">
+                                            <div class="stat-badge-num">
+                                                <span>Auto</span>
+                                            </div>
+                                            <span class="stat-badge-label">Computerized Traction</span>
+                                        </div>
+                                        <div class="stat-badge-item">
+                                            <div class="stat-badge-num">
+                                                <span>Neuro</span>
+                                            </div>
+                                            <span class="stat-badge-label">Motor Retraining</span>
+                                        </div>
+                                        <div class="stat-badge-item">
+                                            <div class="stat-badge-num" style="color: var(--secondary);">
+                                                <span>100%</span><i class="fas fa-user-md" style="font-size: 1rem;"></i>
+                                            </div>
+                                            <span class="stat-badge-label">Doctor Supervised</span>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Right: Split Visual (Top: Spinal Decompression, Bottom: Neuro Gait Rehab) -->
+                                <div class="hero-image-wrap">
+                                    <div class="hero-split-stack">
+                                        <!-- Top Split Card -->
+                                        <div class="hero-split-card hero-split-top">
+                                            <img src="assets/images/hero2-split-spine.jpg" alt="Computerized Spinal Decompression Table" loading="lazy">
+                                        </div>
+
+                                        <!-- Bottom Split Card -->
+                                        <div class="hero-split-card hero-split-bottom">
+                                            <img src="assets/images/hero2-split-neuro.jpg" alt="Neurological Gait and Balance Retraining" loading="lazy">
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+
+                    <!-- Slider Bottom Controls: 5-Second Dots with Live Progress & Prev/Next Arrows -->
+                    <div class="hero2-slider-controls">
+                        <div class="hero2-slider-dots" id="hero2SliderDots" role="tablist" aria-label="Slide Selector">
+                            <button type="button" class="hero2-dot active" data-slide-target="0" role="tab" aria-selected="true" aria-label="Go to Slide 1: VIP Suites">
+                                <span class="hero2-dot-indicator"></span>
+                                <span class="hero2-dot-label">01 Elite Suites</span>
+                                <span class="hero2-dot-progress"></span>
+                            </button>
+                            <button type="button" class="hero2-dot" data-slide-target="1" role="tab" aria-selected="false" aria-label="Go to Slide 2: Sports Medicine">
+                                <span class="hero2-dot-indicator"></span>
+                                <span class="hero2-dot-label">02 Sports Medicine</span>
+                                <span class="hero2-dot-progress"></span>
+                            </button>
+                            <button type="button" class="hero2-dot" data-slide-target="2" role="tab" aria-selected="false" aria-label="Go to Slide 3: Robotic Spine">
+                                <span class="hero2-dot-indicator"></span>
+                                <span class="hero2-dot-label">03 Robotic Spine</span>
+                                <span class="hero2-dot-progress"></span>
+                            </button>
+                        </div>
+
+                        <div class="hero2-slider-arrows">
+                            <button type="button" class="hero2-arrow-btn hero2-arrow-prev" id="hero2PrevBtn" aria-label="Previous Slide">
+                                <i class="fas fa-chevron-left"></i>
+                            </button>
+                            <button type="button" class="hero2-arrow-btn hero2-arrow-next" id="hero2NextBtn" aria-label="Next Slide">
+                                <i class="fas fa-chevron-right"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ============================================================
+             SECTION 2: VIDEO INTRO
+             ============================================================ -->
+        <section class="section section-alt" id="video-intro">
+            <div class="container">
+                <div class="section-header text-center fade-up">
+                    <span class="section-tag"><i class="fas fa-video"></i> Inside RestoraCare</span>
+                    <h2 class="section-title">A Glimpse into Advanced Therapeutic Recovery</h2>
+                    <p class="section-subtitle">
+                        Watch how our multidisciplinary clinical approach, combined with cutting-edge medical
+                        technology, restores pain-free movement.
+                    </p>
+                </div>
+
+                <div class="video-intro-box fade-up">
+                    <img src="assets/images/video-thumbnail.jpg" alt="RestoraCare Clinical Tour & Patient Experience">
+                    <div class="video-overlay">
+                        <h3 class="text-white text-2xl font-bold mb-2">Experience the RestoraCare Difference</h3>
+                        <p class="text-white" style="opacity: 0.9; max-width: 520px; font-size: 0.95rem;">
+                            Step inside our 15,000 sq ft facility featuring computerized hydrotherapy, robotic gait
+                            re-education, and private treatment sanctuaries.
+                        </p>
+                        <div class="video-features-row">
+                            <span class="video-feature-tag"><i class="fas fa-microscope"></i> 3D Kinetic Motion
+                                Labs</span>
+                            <span class="video-feature-tag"><i class="fas fa-water"></i> Heated Aqua-Resistance
+                                Pools</span>
+                            <span class="video-feature-tag"><i class="fas fa-user-doctor"></i> Fellowship-Trained
+                                Doctors</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ============================================================
+             SECTION 3: SIGNATURE TREATMENTS (BENTO GRID)
+             ============================================================ -->
+        <section class="section" id="signature-treatments">
+            <div class="container">
+                <div class="section-header text-center fade-up">
+                    <span class="section-tag section-tag-gold"><i class="fas fa-star"></i> Clinical Programs</span>
+                    <h2 class="section-title">Signature Rehabilitation Treatments</h2>
+                    <p class="section-subtitle">
+                        Tailored clinical pathways combining manual mobilization, technology-driven therapies, and
+                        personalized movement retraining.
+                    </p>
+                </div>
+
+                <div class="bento-grid">
+                    <!-- Bento Large Card: Total Recovery Program -->
+                    <div class="bento-card-main fade-up">
+                        <div class="bento-main-img-wrap">
+                            <img src="assets/images/total-recovery.jpg" alt="Total Recovery Program">
+                            <span class="bento-badge-highlight"><i class="fas fa-gem"></i> Flagship Program</span>
+                        </div>
+                        <div class="bento-main-content">
+                            <h3 class="text-2xl font-bold text-heading mb-2">Total Recovery Program</h3>
+                            <p class="text-muted text-sm leading-relaxed">
+                                Our flagship holistic rehabilitation protocol engineered for complex, multi-joint
+                                injuries, spinal trauma, and full athletic performance restoration.
+                            </p>
+                            <ul class="bento-features-list">
+                                <li><i class="fas fa-check-circle"></i> 3D Biomechanical Assessment</li>
+                                <li><i class="fas fa-check-circle"></i> Tailored 12-Week Roadmap</li>
+                                <li><i class="fas fa-check-circle"></i> Continuous Concierge Monitoring</li>
+                                <li><i class="fas fa-check-circle"></i> Cellular & Nutrition Recovery</li>
+                            </ul>
+                            <div class="bento-main-footer mt-auto pt-3 border-t border-border-light">
+                                <span class="bento-protocol-badge font-bold text-primary">Comprehensive Protocol</span>
+                                <a href="services.html" class="btn btn-primary btn-sm">Program Details <i
+                                        class="fas fa-arrow-right"></i></a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Small Bento Card 1: Aqua Therapy -->
+                    <div class="bento-subcard fade-up">
+                        <div class="bento-subcard-img">
+                            <img src="assets/images/aqua-therapy.jpg" alt="Hydrotherapy and Aquatic Rehab">
+                        </div>
+                        <div class="bento-subcard-body">
+                            <h4 class="bento-subcard-title">Hydrotherapy & Aquatic Rehab</h4>
+                            <p class="bento-subcard-desc">Zero-gravity water immersion accelerates joint mobility,
+                                reduces axial spinal load, and eases severe osteoarthritis.</p>
+                            <a href="services.html" class="bento-subcard-link">Explore Hydrotherapy <i
+                                    class="fas fa-arrow-right"></i></a>
+                        </div>
+                    </div>
+
+                    <!-- Small Bento Card 2: Manual Therapy -->
+                    <div class="bento-subcard fade-up" style="animation-delay: 0.1s;">
+                        <div class="bento-subcard-img">
+                            <img src="assets/images/manual-therapy.jpg" alt="Advanced Manual Therapy">
+                        </div>
+                        <div class="bento-subcard-body">
+                            <h4 class="bento-subcard-title">Advanced Manual Therapy</h4>
+                            <p class="bento-subcard-desc">Hands-on joint mobilization, myofascial release, and soft
+                                tissue realignment to restore physiological motion.</p>
+                            <a href="services.html" class="bento-subcard-link">Explore Manual Care <i
+                                    class="fas fa-arrow-right"></i></a>
+                        </div>
+                    </div>
+
+                    <!-- Small Bento Card 3: Electrotherapy -->
+                    <div class="bento-subcard fade-up" style="animation-delay: 0.15s;">
+                        <div class="bento-subcard-img">
+                            <img src="assets/images/electrotherapy.jpg" alt="Electrotherapy & Bio-Stimulation">
+                        </div>
+                        <div class="bento-subcard-body">
+                            <h4 class="bento-subcard-title">Targeted Electrotherapy</h4>
+                            <p class="bento-subcard-desc">High-frequency neuromuscular stimulation to alleviate acute
+                                spasm, speed cellular healing, and halt nerve irritation.</p>
+                            <a href="services.html" class="bento-subcard-link">Explore Electrotherapy <i
+                                    class="fas fa-arrow-right"></i></a>
+                        </div>
+                    </div>
+
+                    <!-- Small Bento Card 4: Ergonomic Coaching -->
+                    <div class="bento-subcard fade-up" style="animation-delay: 0.2s;">
+                        <div class="bento-subcard-img">
+                            <img src="assets/images/ergonomic.jpg" alt="Ergonomic & Postural Coaching">
+                        </div>
+                        <div class="bento-subcard-body">
+                            <h4 class="bento-subcard-title">Postural & Ergonomic Care</h4>
+                            <p class="bento-subcard-desc">Workstation kinetic audits, spine alignment regimens, and
+                                neuromuscular coaching to permanently eradicate desk strain.</p>
+                            <a href="services.html" class="bento-subcard-link">Explore Ergonomics <i
+                                    class="fas fa-arrow-right"></i></a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ============================================================
+             SECTION 4: EXPERTISE SHOWCASE (GRID SPECIALTIES)
+             ============================================================ -->
+        <section class="section section-alt" id="specialties">
+            <div class="container">
+                <div class="section-header text-center fade-up mb-8">
+                    <span class="badge badge-primary mb-2"><i class="fas fa-stethoscope mr-1"></i> CLINICAL
+                        SPECIALTIES</span>
+                    <h2 class="section-title">Specialized Care for Every Life Stage</h2>
+                    <p class="section-subtitle">Dedicated physical therapy divisions led by board-certified clinical
+                        specialists.</p>
+                </div>
+
+                <div class="showcase-scroll-wrapper">
+                    <div class="showcase-scroll-container" id="showcaseContainer">
+                        <!-- Specialty Card 1 -->
+                        <div class="showcase-card">
+                            <div class="showcase-card-img">
+                                <img src="assets/images/sports-medicine.jpg" alt="Sports Medicine & Athletic Recovery">
+                                <span class="showcase-tag">Athletic Focus</span>
+                            </div>
+                            <div class="showcase-card-body">
+                                <h3 class="text-lg font-bold text-heading mb-2">Sports Medicine & Rehab</h3>
+                                <p class="text-sm text-muted leading-relaxed mb-4">
+                                    ACL reconstruction rehab, rotator cuff conditioning, concussion management, and
+                                    rapid return-to-sport protocols.
+                                </p>
+                                <a href="services.html" class="bento-subcard-link mt-auto">View Sports Protocol <i
+                                        class="fas fa-chevron-right"></i></a>
+                            </div>
+                        </div>
+
+                        <!-- Specialty Card 2 -->
+                        <div class="showcase-card">
+                            <div class="showcase-card-img">
+                                <img src="assets/images/home2-neuro-rehab.jpg" alt="Neurological Rehabilitation">
+                                <span class="showcase-tag">Neuroscience</span>
+                            </div>
+                            <div class="showcase-card-body">
+                                <h3 class="text-lg font-bold text-heading mb-2">Neurological Rehabilitation</h3>
+                                <p class="text-sm text-muted leading-relaxed mb-4">
+                                    Neuro-motor retraining for post-stroke, Parkinson's disease, multiple sclerosis, and
+                                    vestibular balance disorders.
+                                </p>
+                                <a href="services.html" class="bento-subcard-link mt-auto">View Neuro Protocol <i
+                                        class="fas fa-chevron-right"></i></a>
+                            </div>
+                        </div>
+
+                        <!-- Specialty Card 3 -->
+                        <div class="showcase-card">
+                            <div class="showcase-card-img">
+                                <img src="assets/images/pediatric-physio.jpg" alt="Pediatric Physiotherapy">
+                                <span class="showcase-tag">Pediatrics</span>
+                            </div>
+                            <div class="showcase-card-body">
+                                <h3 class="text-lg font-bold text-heading mb-2">Pediatric Physiotherapy</h3>
+                                <p class="text-sm text-muted leading-relaxed mb-4">
+                                    Gentle, playful therapy addressing gross motor milestones, pediatric scoliosis, gait
+                                    abnormalities, and sports growth injuries.
+                                </p>
+                                <a href="services.html" class="bento-subcard-link mt-auto">View Pediatric Protocol <i
+                                        class="fas fa-chevron-right"></i></a>
+                            </div>
+                        </div>
+
+                        <!-- Specialty Card 4 -->
+                        <div class="showcase-card">
+                            <div class="showcase-card-img">
+                                <img src="assets/images/geriatric-care.jpg" alt="Geriatric Mobility & Vitality">
+                                <span class="showcase-tag">Active Aging</span>
+                            </div>
+                            <div class="showcase-card-body">
+                                <h3 class="text-lg font-bold text-heading mb-2">Geriatric Vitality & Fall Prevention
+                                </h3>
+                                <p class="text-sm text-muted leading-relaxed mb-4">
+                                    Balance optimization, osteoporosis bone density regimens, joint preservation, and
+                                    fall risk reduction for seniors.
+                                </p>
+                                <a href="services.html" class="bento-subcard-link mt-auto">View Geriatric Protocol <i
+                                        class="fas fa-chevron-right"></i></a>
+                            </div>
+                        </div>
+
+                        <!-- Specialty Card 5 -->
+                        <div class="showcase-card">
+                            <div class="showcase-card-img">
+                                <img src="assets/images/womens-health.jpg" alt="Women's Health & Pelvic Care">
+                                <span class="showcase-tag">Women's Health</span>
+                            </div>
+                            <div class="showcase-card-body">
+                                <h3 class="text-lg font-bold text-heading mb-2">Women's Pelvic Health</h3>
+                                <p class="text-sm text-muted leading-relaxed mb-4">
+                                    Prenatal and postpartum core restoration, pelvic floor re-education, diastasis recti
+                                    repair, and sacroiliac stabilization.
+                                </p>
+                                <a href="services.html" class="bento-subcard-link mt-auto">View Women's Health <i
+                                        class="fas fa-chevron-right"></i></a>
+                            </div>
+                        </div>
+
+                        <!-- Specialty Card 6 -->
+                        <div class="showcase-card">
+                            <div class="showcase-card-img">
+                                <img src="assets/images/home2-post-surgery.jpg" alt="Post-Surgical Orthopedic Care">
+                                <span class="showcase-tag">Orthopedic Care</span>
+                            </div>
+                            <div class="showcase-card-body">
+                                <h3 class="text-lg font-bold text-heading mb-2">Post-Surgical Orthopedic Care</h3>
+                                <p class="text-sm text-muted leading-relaxed mb-4">
+                                    Structured post-op protocols for joint replacement, ligament repair, and tendon
+                                    reconstruction to safely accelerate healing.
+                                </p>
+                                <a href="services.html" class="bento-subcard-link mt-auto">View Post-Op Protocol <i
+                                        class="fas fa-chevron-right"></i></a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ============================================================
+             SECTION 5: RECOVERY TIMELINE (VERTICAL ALTERNATING)
+             ============================================================ -->
+        <section class="section" id="recovery-timeline">
+            <div class="container">
+                <div class="section-header text-center fade-up">
+                    <span class="section-tag section-tag-gold"><i class="fas fa-route"></i> The Patient Journey</span>
+                    <h2 class="section-title">Your Pathway to Complete Restoration</h2>
+                    <p class="section-subtitle">
+                        A structured, clinical four-phase methodology delivering measurable improvements at every
+                        milestone.
+                    </p>
+                </div>
+
+                <div class="timeline-vertical">
+                    <!-- Milestone 1 -->
+                    <div class="timeline-milestone fade-up">
+                        <div class="timeline-node">01</div>
+                        <div class="timeline-card">
+                            <div class="timeline-img-wrap">
+                                <img src="assets/images/timeline-assessment.jpg" alt="Step 1: Clinical Assessment">
+                            </div>
+                            <div class="timeline-step-tag">Phase One • Initial Discovery</div>
+                            <h3 class="timeline-title">Precision Diagnostic Assessment</h3>
+                            <p class="timeline-desc">
+                                Comprehensive kinematic movement screen, joint palpation, digital range of motion
+                                mapping, and orthopaedic testing to identify mechanical dysfunction.
+                            </p>
+                            <span class="timeline-metric"><i class="fas fa-stopwatch"></i> 60-Minute Comprehensive
+                                Exam</span>
+                        </div>
+                    </div>
+
+                    <!-- Milestone 2 -->
+                    <div class="timeline-milestone fade-up">
+                        <div class="timeline-node">02</div>
+                        <div class="timeline-card">
+                            <div class="timeline-img-wrap">
+                                <img src="assets/images/timeline-treatment.jpg" alt="Step 2: Targeted Pain Eradication">
+                            </div>
+                            <div class="timeline-step-tag">Phase Two • Acute Relief</div>
+                            <h3 class="timeline-title">Targeted Pain Eradication & Mobilization</h3>
+                            <p class="timeline-desc">
+                                Specialized manual mobilization, therapeutic dry needling, and thermal electrotherapy
+                                reduce inflammation, calm nerve sensitivity, and free restricted joints.
+                            </p>
+                            <span class="timeline-metric"><i class="fas fa-heart-pulse"></i> Up to 70% Pain Relief in 7
+                                Days</span>
+                        </div>
+                    </div>
+
+                    <!-- Milestone 3 -->
+                    <div class="timeline-milestone fade-up">
+                        <div class="timeline-node">03</div>
+                        <div class="timeline-card">
+                            <div class="timeline-img-wrap">
+                                <img src="assets/images/timeline-recovery.jpg"
+                                    alt="Step 3: Rebuilding Stability & Strength">
+                            </div>
+                            <div class="timeline-step-tag">Phase Three • Structural Rebuilding</div>
+                            <h3 class="timeline-title">Biomechanical Strength & Reconditioning</h3>
+                            <p class="timeline-desc">
+                                Graduated resistance loading, eccentric muscle strengthening, balance perturbation
+                                training, and private gym-floor movement re-education.
+                            </p>
+                            <span class="timeline-metric"><i class="fas fa-dumbbell"></i> Progressive Kinetic
+                                Loading</span>
+                        </div>
+                    </div>
+
+                    <!-- Milestone 4 -->
+                    <div class="timeline-milestone fade-up">
+                        <div class="timeline-node">04</div>
+                        <div class="timeline-card">
+                            <div class="timeline-img-wrap">
+                                <img src="assets/images/timeline-restoration.jpg"
+                                    alt="Step 4: Sustained Peak Independence">
+                            </div>
+                            <div class="timeline-step-tag">Phase Four • Lifelong Wellness</div>
+                            <h3 class="timeline-title">Sustained Peak Vitality & Prevention</h3>
+                            <p class="timeline-desc">
+                                Return-to-activity clearance, personalized digital home conditioning app access,
+                                ergonomic guidance, and quarterly maintenance tune-ups.
+                            </p>
+                            <span class="timeline-metric"><i class="fas fa-shield-check"></i> Zero Injury Recurrence
+                                Guarantee</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ============================================================
+             SECTION 6: CLIENT RESULTS & PROGRESS METRICS
+             ============================================================ -->
+        <section class="section section-alt" id="client-results">
+            <div class="container">
+                <div class="section-header text-center fade-up">
+                    <span class="section-tag"><i class="fas fa-chart-line"></i> Proven Outcomes</span>
+                    <h2 class="section-title">Measurable Clinical Transformations</h2>
+                    <p class="section-subtitle">
+                        Every patient program is tracked through objective digital metrics. See how our patients made
+                        complete, triumphant comebacks.
+                    </p>
+                </div>
+
+                <div class="results-grid">
+                    <!-- Progress Card 1 -->
+                    <div class="result-card fade-up">
+                        <div class="result-img-box">
+                            <img src="assets/images/results-1.jpg" alt="David Miller Recovery Outcome">
+                            <span class="result-badge"><i class="fas fa-check"></i> 100% Cleared</span>
+                        </div>
+                        <div class="result-body">
+                            <h3 class="result-patient-name">David Miller, 42</h3>
+                            <div class="result-condition">Achilles Tendinopathy • 8 Weeks Rehab</div>
+
+                            <div class="result-bars-wrap">
+                                <div>
+                                    <div class="bar-label-group">
+                                        <span>Ankle Range of Motion</span>
+                                        <span>98%</span>
+                                    </div>
+                                    <div class="progress-track">
+                                        <div class="progress-fill" style="width: 98%;"></div>
+                                    </div>
+                                </div>
+                                <div>
+                                    <div class="bar-label-group">
+                                        <span>Pain Reduction Score</span>
+                                        <span>95%</span>
+                                    </div>
+                                    <div class="progress-track">
+                                        <div class="progress-fill" style="width: 95%;"></div>
+                                    </div>
+                                </div>
+                                <div>
+                                    <div class="bar-label-group">
+                                        <span>Calf Explosive Strength</span>
+                                        <span>92%</span>
+                                    </div>
+                                    <div class="progress-track">
+                                        <div class="progress-fill" style="width: 92%;"></div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <p class="result-quote">
+                                "I went from severe limping to setting a personal record at the Chicago Half Marathon
+                                without any calf stiffness."
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Progress Card 2 -->
+                    <div class="result-card fade-up" style="animation-delay: 0.1s;">
+                        <div class="result-img-box">
+                            <img src="assets/images/results-2.jpg" alt="Elena Rostova Recovery Outcome">
+                            <span class="result-badge"><i class="fas fa-check"></i> Pain Free</span>
+                        </div>
+                        <div class="result-body">
+                            <h3 class="result-patient-name">Elena Rostova, 34</h3>
+                            <div class="result-condition">Cervical Spine Radiculopathy • 6 Weeks Rehab</div>
+
+                            <div class="result-bars-wrap">
+                                <div>
+                                    <div class="bar-label-group">
+                                        <span>Cervical Rotation Mobility</span>
+                                        <span>96%</span>
+                                    </div>
+                                    <div class="progress-track">
+                                        <div class="progress-fill" style="width: 96%;"></div>
+                                    </div>
+                                </div>
+                                <div>
+                                    <div class="bar-label-group">
+                                        <span>Nerve Pain Elimination</span>
+                                        <span>100%</span>
+                                    </div>
+                                    <div class="progress-track">
+                                        <div class="progress-fill" style="width: 100%;"></div>
+                                    </div>
+                                </div>
+                                <div>
+                                    <div class="bar-label-group">
+                                        <span>Upper Back Posture Alignment</span>
+                                        <span>94%</span>
+                                    </div>
+                                    <div class="progress-track">
+                                        <div class="progress-fill" style="width: 94%;"></div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <p class="result-quote">
+                                "After 4 years of desk-induced neck migraines, RestoraCare gave me back completely
+                                pain-free workdays."
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Progress Card 3 -->
+                    <div class="result-card fade-up" style="animation-delay: 0.15s;">
+                        <div class="result-img-box">
+                            <img src="assets/images/results-3.jpg" alt="Marcus Vance Recovery Outcome">
+                            <span class="result-badge"><i class="fas fa-check"></i> Active Lifestyle</span>
+                        </div>
+                        <div class="result-body">
+                            <h3 class="result-patient-name">Marcus Vance, 58</h3>
+                            <div class="result-condition">Post-Knee Arthroplasty • 10 Weeks Rehab</div>
+
+                            <div class="result-bars-wrap">
+                                <div>
+                                    <div class="bar-label-group">
+                                        <span>Knee Flexion & Extension</span>
+                                        <span>97%</span>
+                                    </div>
+                                    <div class="progress-track">
+                                        <div class="progress-fill" style="width: 97%;"></div>
+                                    </div>
+                                </div>
+                                <div>
+                                    <div class="bar-label-group">
+                                        <span>Quadriceps Power Return</span>
+                                        <span>94%</span>
+                                    </div>
+                                    <div class="progress-track">
+                                        <div class="progress-fill" style="width: 94%;"></div>
+                                    </div>
+                                </div>
+                                <div>
+                                    <div class="bar-label-group">
+                                        <span>Gait Symmetry Balance</span>
+                                        <span>99%</span>
+                                    </div>
+                                    <div class="progress-track">
+                                        <div class="progress-fill" style="width: 99%;"></div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <p class="result-quote">
+                                "My surgeon was astonished by how quickly I regained full range of motion. I'm back on
+                                the golf course with zero hesitation."
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ============================================================
+             SECTION 7: PRICING PREVIEW (3 PLAN CARDS)
+             ============================================================ -->
+        <section class="section pricing-section" id="pricing-preview">
+            <div class="container">
+                <div class="section-header text-center fade-up">
+                    <span class="section-tag section-tag-gold"><i class="fas fa-tags"></i> Transparent Investment</span>
+                    <h2 class="section-title">Rehabilitation Care Plans</h2>
+                    <p class="section-subtitle">
+                        Clear, straightforward pricing with no hidden costs. We accept major private health insurance
+                        providers and flexible spending accounts (HSA/FSA).
+                    </p>
+                </div>
+
+                <div class="pricing-grid">
+                    <!-- Plan 1: Essential -->
+                    <div class="pricing-card fade-up">
+                        <div class="pricing-header">
+                            <h3 class="pricing-plan-name">Essential Recovery</h3>
+                            <p class="pricing-plan-desc">For minor sprains, occasional back discomfort, and postural
+                                tune-ups.</p>
+                            <div class="price-display">
+                                <span class="price-currency">$</span>
+                                <span class="price-amount">89</span>
+                                <span class="price-period">/ session</span>
+                            </div>
+                        </div>
+                        <div class="pricing-features">
+                            <div class="pricing-feature-item">
+                                <i class="fas fa-check"></i>
+                                <span>45-Min One-on-One Physical Therapy</span>
+                            </div>
+                            <div class="pricing-feature-item">
+                                <i class="fas fa-check"></i>
+                                <span>Targeted Manual Therapy & Release</span>
+                            </div>
+                            <div class="pricing-feature-item">
+                                <i class="fas fa-check"></i>
+                                <span>Custom Digital Home Exercise App</span>
+                            </div>
+                            <div class="pricing-feature-item">
+                                <i class="fas fa-check"></i>
+                                <span>Basic Range-of-Motion Tracking</span>
+                            </div>
+                            <div class="pricing-feature-item">
+                                <i class="fas fa-check"></i>
+                                <span>Direct Insurance Claim Assistance</span>
+                            </div>
+                        </div>
+                        <a href="pricing.html" class="btn btn-outline w-full">Select Essential</a>
+                    </div>
+
+                    <!-- Plan 2: Professional (HIGHLIGHTED) -->
+                    <div class="pricing-card popular fade-up" style="animation-delay: 0.1s;">
+                        <span class="popular-badge"><i class="fas fa-crown"></i> Most Recommended</span>
+                        <div class="pricing-header">
+                            <h3 class="pricing-plan-name">Professional Rehab</h3>
+                            <p class="pricing-plan-desc">Comprehensive care for sports injuries, disc issues, and
+                                post-operative recovery.</p>
+                            <div class="price-display">
+                                <span class="price-currency">$</span>
+                                <span class="price-amount">149</span>
+                                <span class="price-period">/ session</span>
+                            </div>
+                        </div>
+                        <div class="pricing-features">
+                            <div class="pricing-feature-item">
+                                <i class="fas fa-check"></i>
+                                <span>60-Min VIP Suite Physical Therapy</span>
+                            </div>
+                            <div class="pricing-feature-item">
+                                <i class="fas fa-check"></i>
+                                <span>3D Computerized Gait & Motion Scan</span>
+                            </div>
+                            <div class="pricing-feature-item">
+                                <i class="fas fa-check"></i>
+                                <span>Dry Needling & Hydrotherapy Access</span>
+                            </div>
+                            <div class="pricing-feature-item">
+                                <i class="fas fa-check"></i>
+                                <span>Targeted Electrotherapy & Modalities</span>
+                            </div>
+                            <div class="pricing-feature-item">
+                                <i class="fas fa-check"></i>
+                                <span>Direct WhatsApp Chat with Therapist</span>
+                            </div>
+                            <div class="pricing-feature-item">
+                                <i class="fas fa-check"></i>
+                                <span>Priority Rescheduling & Weekend Slots</span>
+                            </div>
+                        </div>
+                        <a href="contact.html" class="btn btn-primary w-full">Book Professional Plan</a>
+                    </div>
+
+                    <!-- Plan 3: Premium Concierge -->
+                    <div class="pricing-card fade-up" style="animation-delay: 0.15s;">
+                        <div class="pricing-header">
+                            <h3 class="pricing-plan-name">Elite Concierge</h3>
+                            <p class="pricing-plan-desc">White-glove rehabilitation for elite athletes, executives, and
+                                complex cases.</p>
+                            <div class="price-display">
+                                <span class="price-currency">$</span>
+                                <span class="price-amount">269</span>
+                                <span class="price-period">/ session</span>
+                            </div>
+                        </div>
+                        <div class="pricing-features">
+                            <div class="pricing-feature-item">
+                                <i class="fas fa-check"></i>
+                                <span>90-Min Private Sanctuary Sessions</span>
+                            </div>
+                            <div class="pricing-feature-item">
+                                <i class="fas fa-check"></i>
+                                <span>Senior Clinical Director Oversight</span>
+                            </div>
+                            <div class="pricing-feature-item">
+                                <i class="fas fa-check"></i>
+                                <span>In-Clinic or Private Residence Visits</span>
+                            </div>
+                            <div class="pricing-feature-item">
+                                <i class="fas fa-check"></i>
+                                <span>Full Cryotherapy & Hyperbaric Recovery</span>
+                            </div>
+                            <div class="pricing-feature-item">
+                                <i class="fas fa-check"></i>
+                                <span>Full Nutritional & Metabolic Roadmap</span>
+                            </div>
+                            <div class="pricing-feature-item">
+                                <i class="fas fa-check"></i>
+                                <span>24/7 Dedicated Clinical On-Call Doctor</span>
+                            </div>
+                        </div>
+                        <a href="contact.html" class="btn btn-outline w-full">Apply for Concierge</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ============================================================
+             SECTION 8: AWARDS & RECOGNITION
+             ============================================================ -->
+        <section class="section section-alt" id="awards">
+            <div class="container">
+                <div class="section-header text-center fade-up">
+                    <span class="section-tag"><i class="fas fa-medal"></i> Quality Accreditations</span>
+                    <h2 class="section-title">Award-Winning Clinical Excellence</h2>
+                    <p class="section-subtitle">
+                        RestoraCare's unwavering dedication to patient safety, clinical efficacy, and evidence-based
+                        standards has been recognized nationwide.
+                    </p>
+                </div>
+
+                <div class="awards-grid">
+                    <!-- Award 1 -->
+                    <div class="award-card fade-up">
+                        <div class="award-icon-wrap">
+                            <i class="fas fa-trophy"></i>
+                        </div>
+                        <h3 class="award-title">Clinic of the Year</h3>
+                        <div class="award-issuer">National Healthcare Awards 2024</div>
+                        <p class="award-desc">Honored as the nation's premier physiotherapy institution for clinical
+                            excellence and technological innovation.</p>
+                    </div>
+
+                    <!-- Award 2 -->
+                    <div class="award-card fade-up" style="animation-delay: 0.05s;">
+                        <div class="award-icon-wrap">
+                            <i class="fas fa-award"></i>
+                        </div>
+                        <h3 class="award-title">Gold Standard in Sports Medicine</h3>
+                        <div class="award-issuer">Intl. Sports Therapy Federation</div>
+                        <p class="award-desc">Recognized for elite athlete rehabilitation protocols and safe,
+                            accelerated return-to-sport programs.</p>
+                    </div>
+
+                    <!-- Award 3 -->
+                    <div class="award-card fade-up" style="animation-delay: 0.1s;">
+                        <div class="award-icon-wrap">
+                            <i class="fas fa-shield-halved"></i>
+                        </div>
+                        <h3 class="award-title">JCI Quality Accreditation</h3>
+                        <div class="award-issuer">Joint Commission International</div>
+                        <p class="award-desc">Meeting the world's most rigorous benchmarks in hospital-grade sanitation,
+                            patient safety, and clinical ethics.</p>
+                    </div>
+
+                    <!-- Award 4 -->
+                    <div class="award-card fade-up" style="animation-delay: 0.15s;">
+                        <div class="award-icon-wrap">
+                            <i class="fas fa-heart-pulse"></i>
+                        </div>
+                        <h3 class="award-title">Top Patient Choice Award</h3>
+                        <div class="award-issuer">Healthcare Consumer Review (5 Yrs)</div>
+                        <p class="award-desc">Achieved a verified 99.2% patient satisfaction score across more than
+                            14,000 independent patient surveys.</p>
+                    </div>
+
+                    <!-- Award 5 -->
+                    <div class="award-card fade-up" style="animation-delay: 0.2s;">
+                        <div class="award-icon-wrap">
+                            <i class="fas fa-certificate"></i>
+                        </div>
+                        <h3 class="award-title">Excellence in Post-Surgical Care</h3>
+                        <div class="award-issuer">Orthopaedic Surgeons Alliance</div>
+                        <p class="award-desc">Designated as the preferred regional rehabilitation center by 40+ leading
+                            orthopaedic and spine surgical teams.</p>
+                    </div>
+
+                    <!-- Award 6 -->
+                    <div class="award-card fade-up" style="animation-delay: 0.25s;">
+                        <div class="award-icon-wrap">
+                            <i class="fas fa-wand-magic-sparkles"></i>
+                        </div>
+                        <h3 class="award-title">HealthTech Innovation Pioneer</h3>
+                        <div class="award-issuer">Medical Device & Rehabilitation Expo</div>
+                        <p class="award-desc">Pioneering the integration of computerized biofeedback, 3D motion sensors,
+                            and hydrotherapy robotics.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ============================================================
+             SECTION 9: TESTIMONIALS SPOTLIGHT
+             ============================================================ -->
+        <section class="section" id="testimonial-spotlight">
+            <div class="container">
+                <div class="section-header text-center fade-up">
+                    <span class="section-tag section-tag-gold"><i class="fas fa-quote-left"></i> Verified Stories</span>
+                    <h2 class="section-title">Patient Recovery Spotlight</h2>
+                    <p class="section-subtitle">
+                        Read real stories of hope, dedication, and clinical breakthroughs from patients who reclaimed
+                        their lives at RestoraCare.
+                    </p>
+                </div>
+
+                <div class="spotlight-card fade-up">
+                    <div class="spotlight-quote-icon">
+                        <i class="fas fa-quote-left"></i>
+                    </div>
+                    <div class="spotlight-stars">
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                    </div>
+
+                    <p class="spotlight-quote-text" id="spotlightQuote">
+                        "After two failed lumbar surgeries, I thought my competitive skiing days were completely over.
+                        The RestoraCare team didn't just relieve my excruciating sciatica — they rebuilt my entire
+                        kinetic chain from the ground up. Six months later, I skied the Swiss Alps without a whisper of
+                        pain."
+                    </p>
+
+                    <div class="spotlight-author-row">
+                        <div class="spotlight-author-info">
+                            <img src="assets/images/home2-testimonial-avatar.jpg" alt="Jonathan Caldwell"
+                                class="spotlight-author-img" id="spotlightImg">
+                            <div>
+                                <h3 class="spotlight-author-name" id="spotlightName">Jonathan Caldwell, 46</h3>
+                                <p class="spotlight-author-role" id="spotlightRole">Competitive Alpine Skier & Tech
+                                    Executive</p>
+                                <div class="spotlight-treatment-tag" id="spotlightTag">
+                                    <i class="fas fa-stethoscope"></i> Treated for Lumbar Disc Herniation
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="spotlight-nav">
+                            <button class="spotlight-btn" onclick="prevTestimonial()"
+                                aria-label="Previous patient story" title="Previous Story">
+                                <i class="fas fa-chevron-left"></i>
+                            </button>
+                            <span id="spotlightCounter"
+                                style="font-size: 0.875rem; font-weight: 600; color: var(--text-muted); min-width: 40px; text-align: center;">1
+                                / 3</span>
+                            <button class="spotlight-btn" onclick="nextTestimonial()" aria-label="Next patient story"
+                                title="Next Story">
+                                <i class="fas fa-chevron-right"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ============================================================
+             SECTION 10: NEWSLETTER / COMMUNITY SPLIT
+             ============================================================ -->
+        <section class="section section-alt" id="community">
+            <div class="container">
+                <div class="community-card fade-up">
+                    <!-- Left: Community Image -->
+                    <div class="community-img-wrap">
+                        <img src="assets/images/group-therapy.jpg" alt="RestoraCare Patient Community & Group Recovery">
+                        <div class="community-img-overlay">
+                            <div class="community-img-text">
+                                <span class="section-tag section-tag-gold mb-2"
+                                    style="background: rgba(212, 168, 83, 0.9); color: #111;">
+                                    <i class="fas fa-users"></i> Stronger Together
+                                </span>
+                                <h3 class="text-2xl font-bold text-white mb-2">Over 25,000 Lives Restored</h3>
+                                <p class="text-sm text-white" style="opacity: 0.92;">
+                                    "Recovery isn't just about healing an injury — it's about reclaiming the lifestyle
+                                    and sports you love."
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Right: Call to Action & Consultation -->
+                    <div class="community-form-wrap">
+                        <span class="section-tag section-tag-gold"><i class="fas fa-heartbeat"></i> Start Your
+                            Recovery</span>
+                        <h2 class="text-3xl font-bold text-heading mt-2 mb-3">Stay Ahead in Physical Health & Longevity
+                        </h2>
+                        <p class="text-muted text-sm leading-relaxed">
+                            Partner with our dedicated team of physical therapists to eliminate pain, regain mobility,
+                            and reclaim your active lifestyle. Schedule your comprehensive evaluation today.
+                        </p>
+
+                        <ul class="community-checklist">
+                            <li><i class="fas fa-check-circle"></i> <span>1-on-1 diagnostic evaluations with
+                                    board-certified clinical specialists</span></li>
+                            <li><i class="fas fa-check-circle"></i> <span>Personalized rehabilitation plans tailored to
+                                    your recovery goals</span></li>
+                            <li><i class="fas fa-check-circle"></i> <span>Direct insurance billing, flexible scheduling
+                                    & priority care</span></li>
+                        </ul>
+
+                        <div class="community-cta-group">
+                            <a href="contact.html" class="btn btn-primary btn-lg">
+                                <i class="fas fa-calendar-check mr-2"></i> Book a Consultation
+                            </a>
+                            <a href="tel:18001234567" class="btn btn-outline btn-lg">
+                                <i class="fas fa-phone mr-2"></i> Call Us: (800) 123-4567
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Video Modal Dialog -->
+    <div id="videoModal"
+        style="display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.85); z-index: 1050; align-items: center; justify-content: center; padding: 1.5rem;">
+        <div
+            style="background: var(--bg-card); max-width: 720px; width: 100%; border-radius: var(--radius-xl); overflow: hidden; box-shadow: var(--shadow-xl); border: 1px solid var(--border); position: relative;">
+            <div
+                style="padding: 1.25rem 1.75rem; border-bottom: 1px solid var(--border); display: flex; justify-content: space-between; align-items: center;">
+                <h3 style="font-weight: 600; color: var(--heading); font-size: 1.15rem; margin: 0;">RestoraCare Virtual
+                    Tour</h3>
+                <button onclick="closeVideoModal()"
+                    style="border: none; background: transparent; font-size: 1.25rem; color: var(--text-muted); cursor: pointer;"
+                    aria-label="Close modal">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div style="padding: 2rem; text-align: center;">
+                <div
+                    style="width: 100%; height: 360px; background: #0F172A; border-radius: var(--radius-lg); display: flex; flex-direction: column; align-items: center; justify-content: center; color: #FFFFFF; position: relative; overflow: hidden;">
+                    <img src="assets/images/home2-video-preview.jpg" alt="Video frame"
+                        style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0.35;">
+                    <i class="fas fa-play-circle"
+                        style="font-size: 4rem; color: #FFFFFF; z-index: 2; margin-bottom: 1rem;"></i>
+                    <h4 style="z-index: 2; font-size: 1.25rem; font-weight: 600;">RestoraCare 4K Clinic Experience</h4>
+                    <p style="z-index: 2; font-size: 0.875rem; opacity: 0.8; max-width: 440px;">Interactive virtual tour
+                        preview loaded. Book an in-person VIP consultation to tour all private therapy suites.</p>
+                </div>
+            </div>
+            <div
+                style="padding: 1rem 1.75rem; border-top: 1px solid var(--border); display: flex; justify-content: flex-end;">
+                <button onclick="closeVideoModal()" class="btn btn-primary btn-sm">Close Tour</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Global Footer Placeholder -->
+    <div id="footer-placeholder"></div>
+
+    <!-- Core Scripts -->
+    <script src="components.js"></script>
+
+    <!-- Page Specific Script -->
+    <script>
+        // 5-Second Hero Carousel Controller
+        (function initHeroSlider() {
+            const heroSection = document.getElementById('hero-premium');
+            const track = document.getElementById('heroSliderTrack');
+            const dotsContainer = document.getElementById('hero2SliderDots');
+            const prevBtn = document.getElementById('hero2PrevBtn');
+            const nextBtn = document.getElementById('hero2NextBtn');
+
+            if (!track || !dotsContainer) return;
+
+            const slides = track.querySelectorAll('.hero-slide');
+            const dots = dotsContainer.querySelectorAll('.hero2-dot');
+            const totalSlides = slides.length;
+            let currentSlide = 0;
+            let slideInterval = null;
+            const INTERVAL_TIME = 5000; // 5 seconds once each slide
+            let isHovered = false;
+
+            function goToSlide(index) {
+                if (index < 0) index = totalSlides - 1;
+                if (index >= totalSlides) index = 0;
+                currentSlide = index;
+
+                slides.forEach((slide, i) => {
+                    if (i === currentSlide) {
+                        slide.classList.add('active');
+                        slide.setAttribute('aria-hidden', 'false');
+                    } else {
+                        slide.classList.remove('active');
+                        slide.setAttribute('aria-hidden', 'true');
+                    }
+                });
+
+                dots.forEach((dot, i) => {
+                    const progress = dot.querySelector('.hero2-dot-progress');
+                    if (i === currentSlide) {
+                        dot.classList.add('active');
+                        dot.setAttribute('aria-selected', 'true');
+                        // Reset progress animation
+                        if (progress) {
+                            progress.style.animation = 'none';
+                            void progress.offsetHeight; // force reflow
+                            if (!isHovered) {
+                                progress.style.animation = 'hero2DotProgress 5s linear forwards';
+                            }
+                        }
+                    } else {
+                        dot.classList.remove('active');
+                        dot.setAttribute('aria-selected', 'false');
+                        if (progress) {
+                            progress.style.animation = 'none';
+                        }
+                    }
+                });
+            }
+
+            function startTimer() {
+                stopTimer();
+                slideInterval = setInterval(() => {
+                    if (!isHovered) {
+                        goToSlide(currentSlide + 1);
+                    }
+                }, INTERVAL_TIME);
+            }
+
+            function stopTimer() {
+                if (slideInterval) {
+                    clearInterval(slideInterval);
+                    slideInterval = null;
+                }
+            }
+
+            // Dot navigation
+            dots.forEach((dot, i) => {
+                dot.addEventListener('click', () => {
+                    goToSlide(i);
+                    startTimer();
+                });
+            });
+
+            // Arrow buttons
+            if (prevBtn) {
+                prevBtn.addEventListener('click', () => {
+                    goToSlide(currentSlide - 1);
+                    startTimer();
+                });
+            }
+            if (nextBtn) {
+                nextBtn.addEventListener('click', () => {
+                    goToSlide(currentSlide + 1);
+                    startTimer();
+                });
+            }
+
+            // Pause rotation on hover
+            if (heroSection) {
+                heroSection.addEventListener('mouseenter', () => {
+                    isHovered = true;
+                    const activeProgress = dotsContainer.querySelector('.hero2-dot.active .hero2-dot-progress');
+                    if (activeProgress) {
+                        activeProgress.style.animationPlayState = 'paused';
+                    }
+                });
+                heroSection.addEventListener('mouseleave', () => {
+                    isHovered = false;
+                    const activeProgress = dotsContainer.querySelector('.hero2-dot.active .hero2-dot-progress');
+                    if (activeProgress) {
+                        activeProgress.style.animationPlayState = 'running';
+                    }
+                });
+            }
+
+            // Touch swipe support
+            let touchStartX = 0;
+            let touchEndX = 0;
+            track.addEventListener('touchstart', (e) => {
+                touchStartX = e.changedTouches[0].screenX;
+            }, { passive: true });
+            track.addEventListener('touchend', (e) => {
+                touchEndX = e.changedTouches[0].screenX;
+                if (touchStartX - touchEndX > 50) {
+                    goToSlide(currentSlide + 1);
+                    startTimer();
+                } else if (touchEndX - touchStartX > 50) {
+                    goToSlide(currentSlide - 1);
+                    startTimer();
+                }
+            }, { passive: true });
+
+            // Keyboard navigation
+            heroSection.addEventListener('keydown', (e) => {
+                if (e.key === 'ArrowLeft') {
+                    goToSlide(currentSlide - 1);
+                    startTimer();
+                } else if (e.key === 'ArrowRight') {
+                    goToSlide(currentSlide + 1);
+                    startTimer();
+                }
+            });
+
+            // Initialize
+            goToSlide(0);
+            startTimer();
+        })();
+
+        // Horizontal Scroll for Specialty Showcase
+        function scrollShowcase(distance) {
+            const container = document.getElementById('showcaseContainer');
+            if (container) {
+                container.scrollBy({ left: distance, behavior: 'smooth' });
+            }
+        }
+
+        // Video Modal Handler
+        function openVideoModal() {
+            const modal = document.getElementById('videoModal');
+            if (modal) {
+                modal.style.display = 'flex';
+            }
+        }
+        function closeVideoModal() {
+            const modal = document.getElementById('videoModal');
+            if (modal) {
+                modal.style.display = 'none';
+            }
+        }
+
+        // Testimonials Spotlight Carousel Data
+        const testimonialsData = [
+            {
+                quote: "After two failed lumbar surgeries, I thought my competitive skiing days were completely over. The RestoraCare team didn't just relieve my excruciating sciatica — they rebuilt my entire kinetic chain from the ground up. Six months later, I skied the Swiss Alps without a whisper of pain.",
+                name: "Jonathan Caldwell, 46",
+                role: "Competitive Alpine Skier & Tech Executive",
+                tag: "Treated for Lumbar Disc Herniation",
+                img: "assets/images/home2-testimonial-1.jpg"
+            },
+            {
+                quote: "Suffering from severe shoulder impingement for 18 months, I could not even pick up my daughter. Within 4 weeks of targeted manual therapy and hydrotherapy at RestoraCare, I was completely pain-free and regained full overhead extension.",
+                name: "Sophia Martinez, 37",
+                role: "Architect & Mother of Two",
+                tag: "Treated for Rotator Cuff & Shoulder Impingement",
+                img: "assets/images/home2-testimonial-2.jpg"
+            },
+            {
+                quote: "As an executive travelling 100+ days a year, chronic cervical pain and migraines were debilitating. Dr. Robert's team designed a portable ergonomic routine and realigned my cervical spine. The chronic tension vanished, and my quality of life has skyrocketed.",
+                name: "Richard Vance, 52",
+                role: "Senior Managing Director",
+                tag: "Treated for Cervical Spine Strain & Posture",
+                img: "assets/images/home2-testimonial-3.jpg"
+            }
+        ];
+
+        let currentTestimonialIndex = 0;
+
+        function updateTestimonialDisplay() {
+            const item = testimonialsData[currentTestimonialIndex];
+            const quoteEl = document.getElementById('spotlightQuote');
+            const nameEl = document.getElementById('spotlightName');
+            const roleEl = document.getElementById('spotlightRole');
+            const tagEl = document.getElementById('spotlightTag');
+            const imgEl = document.getElementById('spotlightImg');
+            const counterEl = document.getElementById('spotlightCounter');
+
+            if (quoteEl) {
+                quoteEl.style.opacity = '0';
+                setTimeout(() => {
+                    quoteEl.textContent = `"${item.quote}"`;
+                    if (nameEl) nameEl.textContent = item.name;
+                    if (roleEl) roleEl.textContent = item.role;
+                    if (tagEl) tagEl.innerHTML = `<i class="fas fa-stethoscope"></i> ${item.tag}`;
+                    if (imgEl) imgEl.src = item.img;
+                    if (counterEl) counterEl.textContent = `${currentTestimonialIndex + 1} / ${testimonialsData.length}`;
+                    quoteEl.style.opacity = '1';
+                }, 200);
+            }
+        }
+
+        function nextTestimonial() {
+            currentTestimonialIndex = (currentTestimonialIndex + 1) % testimonialsData.length;
+            updateTestimonialDisplay();
+        }
+
+        function prevTestimonial() {
+            currentTestimonialIndex = (currentTestimonialIndex - 1 + testimonialsData.length) % testimonialsData.length;
+            updateTestimonialDisplay();
+        }
+
+        // Newsletter Submission Handler
+        function handleNewsletterSubmit(e) {
+            e.preventDefault();
+            const input = e.target.querySelector('input[type="email"]');
+            if (input && input.value) {
+                alert(`Thank you for subscribing! A welcome guide has been dispatched to ${input.value}.`);
+                input.value = '';
+            }
+        }
+
+    </script>
+</body>
+
+</html>

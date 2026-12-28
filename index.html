@@ -1,0 +1,952 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr" id="root-html">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RestoraCare — Expert Physiotherapy & Rehabilitation</title>
+    <meta name="description" content="RestoraCare offers expert physiotherapy and rehabilitation services for sports injuries, post-surgery recovery, and chronic pain management.">
+    <link rel="icon" href="favicon.svg" type="image/svg+xml">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="style.css?v=51">
+    <script>(function(){try{if(localStorage.getItem('rc-dark')==='1'){document.documentElement.classList.add('dark')}if(localStorage.getItem('rc-rtl')==='1'){document.documentElement.setAttribute('dir','rtl')}}catch(e){}})();</script>
+</head>
+<body>
+    <!-- Navbar Component Container -->
+    <div id="navbar-placeholder"></div>
+
+    <!-- =========================================================================
+         1. HERO SECTION — INTERACTIVE BIOMECHANICAL SPLIT LAYOUT
+         ========================================================================= -->
+    <section class="hero-split-section" id="heroSplitSection" aria-label="Premier Physiotherapy & Biomechanical Institute">
+        <div class="hero-split-bg-decor">
+            <div class="hero-blob hero-blob-1"></div>
+            <div class="hero-blob hero-blob-2"></div>
+            <div class="hero-grid-pattern"></div>
+        </div>
+
+        <div class="container hero-split-container">
+            <!-- Left Column: Unified Authoritative Content -->
+            <div class="hero-split-content fade-up">
+                <div class="hero-pill-badge">
+                    <span class="badge-icon-sparkle"><i class="fas fa-heart-pulse"></i></span>
+                    <span class="badge-text">Premier Evidence-Based Physical Therapy</span>
+                    <span class="badge-pill-live">● Live Triage</span>
+                </div>
+
+                <h1 class="hero-split-title">
+                    Precision Rehabilitation for <span class="text-teal-gradient">Pain-Free Mobility</span> & Peak Performance
+                </h1>
+
+                <p class="hero-split-lead">
+                    RestoraCare integrates computerized 3D kinetic motion analysis with customized 1-on-1 clinical physiotherapy. Our board-certified specialists target root biomechanical dysfunctions to permanently alleviate pain, restore joint articulation, and accelerate recovery.
+                </p>
+
+                <!-- Clinical Value Checkpoints -->
+                <div class="hero-check-points">
+                    <div class="hero-check-item">
+                        <i class="fas fa-circle-check"></i>
+                        <span>1-on-1 Care with Board-Certified DPT Specialists</span>
+                    </div>
+                    <div class="hero-check-item">
+                        <i class="fas fa-circle-check"></i>
+                        <span>Computerized 3D Motion & Gait Telemetry</span>
+                    </div>
+                    <div class="hero-check-item">
+                        <i class="fas fa-circle-check"></i>
+                        <span>Direct Insurance Billing & Same-Day Triage</span>
+                    </div>
+                </div>
+
+                <!-- Action Button Group -->
+                <div class="hero-split-actions">
+                    <a href="services.html" class="btn btn-primary btn-lg shadow-pulse">
+                        <i class="fas fa-calendar-check mr-2"></i> Book Assessment <i class="fas fa-arrow-right ml-2"></i>
+                    </a>
+                    <a href="tel:18001234567" class="btn btn-outline btn-lg">
+                        <i class="fas fa-phone mr-2"></i> Call: (800) 123-4567
+                    </a>
+                </div>
+            </div>
+
+            <!-- Right Column: Interactive Biomechanical Model & Telemetry Stage -->
+            <div class="hero-split-visual fade-up" style="animation-delay: 0.15s;">
+                <div class="bio-model-wrapper" id="bioModelWrapper">
+                    
+                    <!-- Top Navigation Bar for Anatomy Zones -->
+                    <div class="bio-zone-tabs" role="tablist" aria-label="Select Body Region">
+                        <button class="bio-zone-tab active" data-zone="knee" type="button"><i class="fas fa-bone"></i> Knee</button>
+                        <button class="bio-zone-tab" data-zone="spine" type="button"><i class="fas fa-lungs"></i> Spine</button>
+                        <button class="bio-zone-tab" data-zone="shoulder" type="button"><i class="fas fa-hand-holding-medical"></i> Shoulder</button>
+                        <button class="bio-zone-tab" data-zone="neck" type="button"><i class="fas fa-head-side-cough"></i> Posture</button>
+                        <button class="bio-zone-tab" data-zone="hip" type="button"><i class="fas fa-person-walking"></i> Hip</button>
+                    </div>
+
+                    <!-- Interactive 3D Model Stage -->
+                    <div class="bio-stage-card" id="bioStageCard">
+                        <!-- Canvas Particle Synapse Matrix -->
+                        <canvas id="bioKineticCanvas" class="bio-canvas"></canvas>
+
+                        <!-- Subtle Radial Radar Scan Grid -->
+                        <div class="bio-radar-grid">
+                            <div class="radar-circle circle-1"></div>
+                            <div class="radar-circle circle-2"></div>
+                            <div class="radar-circle circle-3"></div>
+                            <div class="radar-sweep"></div>
+                        </div>
+
+                        <!-- Realistic 3D Anatomical Human Biomechanical Model -->
+                        <div class="bio-anatomy-figure-wrap">
+                            <img src="assets/images/biomechanical-human-3d.jpg" alt="Realistic 3D Biomechanical Human Anatomical Model" class="bio-anatomy-img" id="bioAnatomyImg">
+
+                            <!-- Interactive Pulsing Hotspots (Nodes) -->
+                            <!-- Node 1: Cervical & Posture -->
+                            <div class="bio-hotspot" data-zone="neck" style="top: 17%; left: 50%;" title="Cervical Spine & Posture">
+                                <span class="hotspot-pulse"></span>
+                                <span class="hotspot-dot"></span>
+                                <span class="hotspot-label">Cervical</span>
+                            </div>
+
+                            <!-- Node 2: Shoulder / Rotator Cuff -->
+                            <div class="bio-hotspot" data-zone="shoulder" style="top: 23%; left: 33%;" title="Rotator Cuff & Scapular Stability">
+                                <span class="hotspot-pulse"></span>
+                                <span class="hotspot-dot"></span>
+                                <span class="hotspot-label">Rotator Cuff</span>
+                            </div>
+
+                            <!-- Node 3: Lumbar Spine & Core -->
+                            <div class="bio-hotspot" data-zone="spine" style="top: 39%; left: 50%;" title="Lumbar Spine Decompression">
+                                <span class="hotspot-pulse"></span>
+                                <span class="hotspot-dot"></span>
+                                <span class="hotspot-label">Lumbar Core</span>
+                            </div>
+
+                            <!-- Node 4: Pelvis & Hip -->
+                            <div class="bio-hotspot" data-zone="hip" style="top: 49%; left: 41%;" title="Pelvic & Hip Symmetry">
+                                <span class="hotspot-pulse"></span>
+                                <span class="hotspot-dot"></span>
+                                <span class="hotspot-label">Hip Balance</span>
+                            </div>
+
+                            <!-- Node 5: Knee & Kinetic Chain (Default Active) -->
+                            <div class="bio-hotspot active" data-zone="knee" style="top: 71%; left: 59%;" title="Knee & ACL Kinetic Chain">
+                                <span class="hotspot-pulse"></span>
+                                <span class="hotspot-dot"></span>
+                                <span class="hotspot-label">Knee & ACL</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- =========================================================================
+         2. STATS COUNTER (Full-Width Teal Background with 4 Counters)
+         ========================================================================= -->
+    <section class="stats-section fade-up" aria-label="Clinical Metrics and Recovery Statistics">
+        <div class="container">
+            <div class="stats-grid">
+                <!-- Counter 1 -->
+                <div class="stat-item">
+                    <div class="stat-icon">
+                        <i class="fas fa-users"></i>
+                    </div>
+                    <div class="stat-number" data-count="15000" data-suffix="+">0</div>
+                    <div class="stat-label">Recoveries</div>
+                </div>
+
+                <!-- Counter 2 -->
+                <div class="stat-item">
+                    <div class="stat-icon">
+                        <i class="fas fa-thumbs-up"></i>
+                    </div>
+                    <div class="stat-number" data-count="98" data-suffix="%">0</div>
+                    <div class="stat-label">Patient Satisfaction</div>
+                </div>
+
+                <!-- Counter 3 -->
+                <div class="stat-item">
+                    <div class="stat-icon">
+                        <i class="fas fa-user-doctor"></i>
+                    </div>
+                    <div class="stat-number" data-count="24" data-suffix="+">0</div>
+                    <div class="stat-label">Licensed Specialists</div>
+                </div>
+
+                <!-- Counter 4 -->
+                <div class="stat-item">
+                    <div class="stat-icon">
+                        <i class="fas fa-award"></i>
+                    </div>
+                    <div class="stat-number" data-count="18" data-suffix=" Yrs">0</div>
+                    <div class="stat-label">Clinical Excellence</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- =========================================================================
+         3. SERVICES OVERVIEW (2-Col Asymmetric Grid: Featured Left + 2x2 Right)
+         ========================================================================= -->
+    <section class="section section-alt fade-up" id="services-overview">
+        <div class="container">
+            <!-- Section Header -->
+            <div class="section-header text-center">
+                <span class="badge badge-primary mb-2">CLINICAL EXCELLENCE</span>
+                <h2 class="section-title">Specialized Physiotherapy Programs</h2>
+                <p class="section-subtitle">Targeted clinical modalities engineered to eradicate acute and chronic pain, reconstruct muscular equilibrium, and restore lasting physical vitality.</p>
+            </div>
+
+            <!-- Asymmetric Grid -->
+            <div class="services-asymmetric-grid">
+                <!-- Left: Large Featured Specialty Card -->
+                <div class="service-featured-card">
+                    <div class="service-featured-media">
+                        <img src="assets/images/service-sports-rehab.jpg" alt="Athletic sports physical therapy and performance rehabilitation">
+                        <span class="service-card-badge">Most Requested</span>
+                    </div>
+                    <div class="service-featured-body">
+                        <h3 class="service-card-title">Sports Medicine & Athletic Reconditioning</h3>
+                        <p class="service-card-desc">Whether recovering from sudden ACL tears, rotator cuff impingements, or chronic runner's knee, our sports physical therapy team merges biomechanical kinematic analysis with progressive loading to safely accelerate your return to peak competition.</p>
+                        <div class="service-features-list">
+                            <div class="service-feature-item">
+                                <i class="fas fa-check-circle mr-2"></i>
+                                <span>High-speed functional motion capture & load profiling</span>
+                            </div>
+                            <div class="service-feature-item">
+                                <i class="fas fa-check-circle mr-2"></i>
+                                <span>Joint mobilization & targeted myofascial release</span>
+                            </div>
+                            <div class="service-feature-item">
+                                <i class="fas fa-check-circle mr-2"></i>
+                                <span>Sport-specific agility drills and injury prevention training</span>
+                            </div>
+                        </div>
+                        <div class="service-card-footer">
+                            <a href="services.html" class="btn btn-primary">Discover Sports Rehab <i class="fas fa-arrow-right"></i></a>
+                            <span class="text-sm font-semibold text-muted"><i class="far fa-clock mr-1"></i> 60 Min Sessions</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right: 2x2 Smaller Service Cards -->
+                <div class="services-mini-grid">
+                    <!-- Mini Card 1: Spine & Back -->
+                    <div class="service-mini-card">
+                        <div class="service-mini-icon">
+                            <i class="fas fa-bone"></i>
+                        </div>
+                        <h4>Spine & Disc Care</h4>
+                        <p>Non-invasive mechanical decompression, postural recalibration, and lumbar core stabilization for chronic sciatica.</p>
+                        <a href="services.html" class="service-mini-link">Explore Therapy <i class="fas fa-chevron-right ml-1"></i></a>
+                    </div>
+
+                    <!-- Mini Card 2: Post-Surgical -->
+                    <div class="service-mini-card">
+                        <div class="service-mini-icon">
+                            <i class="fas fa-hospital-user"></i>
+                        </div>
+                        <h4>Post-Surgical Rehab</h4>
+                        <p>Structured, multi-stage recovery regimens for total knee/hip replacements, spinal fusions, and tendon reconstructions.</p>
+                        <a href="services.html" class="service-mini-link">Explore Therapy <i class="fas fa-chevron-right ml-1"></i></a>
+                    </div>
+
+                    <!-- Mini Card 3: Arthritis & Joints -->
+                    <div class="service-mini-card">
+                        <div class="service-mini-icon">
+                            <i class="fas fa-person-walking"></i>
+                        </div>
+                        <h4>Arthritis & Joint Care</h4>
+                        <p>Gentle joint lubrication protocols, hydrotherapy exercises, and ergonomic lifestyle coaching to reduce stiff flare-ups.</p>
+                        <a href="services.html" class="service-mini-link">Explore Therapy <i class="fas fa-chevron-right ml-1"></i></a>
+                    </div>
+
+                    <!-- Mini Card 4: Neurological -->
+                    <div class="service-mini-card">
+                        <div class="service-mini-icon">
+                            <i class="fas fa-brain"></i>
+                        </div>
+                        <h4>Neurological Rehab</h4>
+                        <p>Neuroplasticity retraining, vestibular vertigo relief, and balance restoration for stroke survivors and neurological conditions.</p>
+                        <a href="services.html" class="service-mini-link">Explore Therapy <i class="fas fa-chevron-right ml-1"></i></a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- View All CTA -->
+            <div class="text-center mt-10">
+                <a href="services.html" class="btn btn-outline-primary btn-lg">Explore All Specialized Therapies <i class="fas fa-arrow-right ml-2"></i></a>
+            </div>
+        </div>
+    </section>
+
+    <!-- =========================================================================
+         4. ABOUT SPLIT (60/40 Image Left - Content Right with Bullet Points)
+         ========================================================================= -->
+    <section class="section fade-up" id="about">
+        <div class="container">
+            <div class="about-split-grid">
+                <!-- Left: 60% Image Frame with Floating Experience Card -->
+                <div class="about-split-media">
+                    <div class="about-img-frame">
+                        <img src="assets/images/about-mission.jpg" alt="RestoraCare clinical director examining patient recovery plan">
+                    </div>
+                    <!-- Floating Stat Badge -->
+                    <div class="about-floating-stat">
+                        <div class="about-floating-stat-icon">
+                            <i class="fas fa-award"></i>
+                        </div>
+                        <div class="about-floating-stat-text">
+                            <div class="stat-val">18+ Years</div>
+                            <div class="stat-lbl">Restoring Pain-Free Lives</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right: 40% Narrative Content with Bullet Points -->
+                <div class="about-split-content">
+                    <span class="badge badge-primary"><i class="fas fa-heart-pulse mr-2"></i> ABOUT RESTORACARE</span>
+                    <h2 class="section-title">Evidence-Based Care Dedicated to Your Complete Recovery</h2>
+                    <p class="section-subtitle">Founded by leading orthopedic and biomechanical therapists, our clinic merges compassionate 1-on-1 care with state-of-the-art diagnostic technology to treat the root cause of dysfunction.</p>
+
+                    <!-- Key Pillars Check List -->
+                    <div class="about-check-list">
+                        <div class="about-check-item">
+                            <i class="fas fa-circle-check"></i>
+                            <span><strong>Doctor of Physical Therapy Led:</strong> Every evaluation and care plan is guided by board-certified physical therapists.</span>
+                        </div>
+                        <div class="about-check-item">
+                            <i class="fas fa-circle-check"></i>
+                            <span><strong>Undivided 1-on-1 Attention:</strong> Dedicated therapist attention with zero double-booking throughout your entire appointment.</span>
+                        </div>
+                        <div class="about-check-item">
+                            <i class="fas fa-circle-check"></i>
+                            <span><strong>Advanced Rehabilitation Technology:</strong> Modern electrotherapy, pneumatic decompression, and computerized biomechanical analysis.</span>
+                        </div>
+                        <div class="about-check-item">
+                            <i class="fas fa-circle-check"></i>
+                            <span><strong>Digital Recovery Portal:</strong> 24/7 access to guided HD rehabilitation routines and recovery progress metrics.</span>
+                        </div>
+                    </div>
+
+                    <div class="hero-btn-group mt-2">
+                        <a href="about.html" class="btn btn-primary">Learn More About Us <i class="fas fa-arrow-right ml-2"></i></a>
+                        <a href="contact.html" class="btn btn-outline">Get in Touch</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- =========================================================================
+         5. HOW IT WORKS (Horizontal Process Timeline: 4 Connected Steps)
+         ========================================================================= -->
+    <section class="section section-alt fade-up" id="how-it-works">
+        <div class="container">
+            <!-- Section Header -->
+            <div class="section-header text-center">
+                <span class="badge badge-primary mb-2">THE RECOVERY JOURNEY</span>
+                <h2 class="section-title">How Your Healing Process Works</h2>
+                <p class="section-subtitle">A transparent, structured four-stage pathway engineered to transition you safely from initial evaluation back to peak functional independence.</p>
+            </div>
+
+            <!-- 4-Step Process Grid -->
+            <div class="process-grid">
+                <!-- Step 1 -->
+                <div class="process-step">
+                    <div class="process-number">01</div>
+                    <div class="process-step-icon">
+                        <i class="fas fa-stethoscope"></i>
+                    </div>
+                    <h3 class="process-step-title">Initial Evaluation</h3>
+                    <p class="process-step-desc">A 60-minute deep-dive diagnostic session evaluating joint mobility, posture, kinetic loading, and pain history to pinpoint the anatomical source.</p>
+                </div>
+
+                <!-- Step 2 -->
+                <div class="process-step">
+                    <div class="process-number">02</div>
+                    <div class="process-step-icon">
+                        <i class="fas fa-clipboard-list"></i>
+                    </div>
+                    <h3 class="process-step-title">Custom Care Plan</h3>
+                    <p class="process-step-desc">Your therapist formulates an individualized milestone roadmap combining manual joint manipulation, targeted muscle re-education, and home exercises.</p>
+                </div>
+
+                <!-- Step 3 -->
+                <div class="process-step">
+                    <div class="process-number">03</div>
+                    <div class="process-step-icon">
+                        <i class="fas fa-dumbbell"></i>
+                    </div>
+                    <h3 class="process-step-title">Active Rehabilitation</h3>
+                    <p class="process-step-desc">Engage in supervised one-on-one therapy sessions with continuous biomechanical tracking, reducing inflammation and rebuilding functional stability.</p>
+                </div>
+
+                <!-- Step 4 -->
+                <div class="process-step">
+                    <div class="process-number">04</div>
+                    <div class="process-step-icon">
+                        <i class="fas fa-shield-heart"></i>
+                    </div>
+                    <h3 class="process-step-title">Lasting Mobility</h3>
+                    <p class="process-step-desc">Graduate with comprehensive ergonomic guidance, core strength routines, and proactive habits that prevent future re-injury for years to come.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- =========================================================================
+         6. FEATURED THERAPISTS (3 Cards: therapist-1.jpg to 3)
+         ========================================================================= -->
+    <section class="section fade-up" id="therapists">
+        <div class="container">
+            <!-- Section Header -->
+            <div class="section-header text-center">
+                <span class="badge badge-primary mb-2">MEDICAL TEAM</span>
+                <h2 class="section-title">Meet Our Lead Physical Therapists</h2>
+                <p class="section-subtitle">Our board-certified clinical therapists hold doctoral qualifications and specialized fellowships in orthopedic and sports physical medicine.</p>
+            </div>
+
+            <!-- Therapists Grid -->
+            <div class="therapists-grid">
+                <!-- Therapist 1 -->
+                <div class="therapist-card">
+                    <div class="therapist-photo-wrap">
+                        <img src="assets/images/home-therapist-1.jpg" alt="Dr. Marcus Vance, PT, DPT - Lead Sports Specialist">
+                        <span class="therapist-status-badge"><i class="fas fa-circle text-xs"></i> <span>Available Today</span></span>
+                    </div>
+                    <div class="therapist-card-body">
+                        <h3 class="therapist-name">Dr. Marcus Vance, PT, DPT</h3>
+                        <p class="therapist-role">Lead Orthopedic & Sports Specialist</p>
+                        <p class="therapist-creds">Doctor of Physical Therapy • 12+ Yrs Clinical Practice</p>
+                        
+                        <div class="therapist-rating">
+                            <span class="star-rating">
+                                <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                            </span>
+                            <span class="rating-score">4.98</span>
+                            <span class="review-count">(248 reviews)</span>
+                        </div>
+
+                        <div class="therapist-specialties-wrap">
+                            <span class="specialty-tag">Sports Rehab</span>
+                            <span class="specialty-tag">Rotator Cuff</span>
+                            <span class="specialty-tag">Dry Needling</span>
+                        </div>
+
+                        <div class="therapist-card-footer">
+                            <a href="therapists.html" class="btn btn-primary btn-sm w-full">Book Session with Dr. Marcus</a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Therapist 2 -->
+                <div class="therapist-card">
+                    <div class="therapist-photo-wrap">
+                        <img src="assets/images/home-therapist-2.jpg" alt="Dr. Elena Rostova, DPT, OCS - Director of Spine Recovery">
+                        <span class="therapist-status-badge"><i class="fas fa-circle text-xs"></i> <span>Available Today</span></span>
+                    </div>
+                    <div class="therapist-card-body">
+                        <h3 class="therapist-name">Dr. Elena Rostova, DPT, OCS</h3>
+                        <p class="therapist-role">Director of Spinal & Joint Recovery</p>
+                        <p class="therapist-creds">Board-Certified Orthopedic Specialist • 14+ Yrs Practice</p>
+                        
+                        <div class="therapist-rating">
+                            <span class="star-rating">
+                                <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                            </span>
+                            <span class="rating-score">5.0</span>
+                            <span class="review-count">(312 reviews)</span>
+                        </div>
+
+                        <div class="therapist-specialties-wrap">
+                            <span class="specialty-tag">Spine Care</span>
+                            <span class="specialty-tag">Disc Herniation</span>
+                            <span class="specialty-tag">Post-Op Hip</span>
+                        </div>
+
+                        <div class="therapist-card-footer">
+                            <a href="therapists.html" class="btn btn-primary btn-sm w-full">Book Session with Dr. Elena</a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Therapist 3 -->
+                <div class="therapist-card">
+                    <div class="therapist-photo-wrap">
+                        <img src="assets/images/home-therapist-3.jpg" alt="Sarah Jenkins, PT, MPT - Neurological Specialist">
+                        <span class="therapist-status-badge"><i class="fas fa-circle text-xs"></i> <span>Available Tomorrow</span></span>
+                    </div>
+                    <div class="therapist-card-body">
+                        <h3 class="therapist-name">Sarah Jenkins, PT, MPT</h3>
+                        <p class="therapist-role">Neurological & Musculoskeletal Lead</p>
+                        <p class="therapist-creds">Master of Physical Therapy • Vestibular Fellow • 9+ Yrs</p>
+                        
+                        <div class="therapist-rating">
+                            <span class="star-rating">
+                                <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star-half-stroke"></i>
+                            </span>
+                            <span class="rating-score">4.95</span>
+                            <span class="review-count">(186 reviews)</span>
+                        </div>
+
+                        <div class="therapist-specialties-wrap">
+                            <span class="specialty-tag">Neuro Rehab</span>
+                            <span class="specialty-tag">Balance & Gait</span>
+                            <span class="specialty-tag">Aquatic Rehab</span>
+                        </div>
+
+                        <div class="therapist-card-footer">
+                            <a href="therapists.html" class="btn btn-primary btn-sm w-full">Book Session with Sarah</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- View All Team Link -->
+            <div class="text-center mt-10">
+                <a href="therapists.html" class="btn btn-outline-primary btn-lg">View Complete 24+ Medical Staff <i class="fas fa-arrow-right ml-2"></i></a>
+            </div>
+        </div>
+    </section>
+
+    <!-- =========================================================================
+         7. TESTIMONIALS (3 Cards: testimonial-1.jpg to 3)
+         ========================================================================= -->
+    <section class="section section-alt fade-up" id="testimonials">
+        <div class="container">
+            <!-- Section Header -->
+            <div class="section-header text-center">
+                <span class="badge badge-primary mb-2">PATIENT STORIES</span>
+                <h2 class="section-title">Real Recoveries. Real Lives Restored.</h2>
+                <p class="section-subtitle">Discover how RestoraCare helped individuals overcome debilitating injuries and reclaim their active passions.</p>
+            </div>
+
+            <!-- Testimonials Grid -->
+            <div class="testimonials-grid">
+                <!-- Testimonial 1 -->
+                <div class="testimonial-card">
+                    <div class="testimonial-quote-icon">
+                        <i class="fas fa-quote-left"></i>
+                    </div>
+                    <div class="star-rating mb-3">
+                        <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                    </div>
+                    <p class="testimonial-text">"After tearing my Achilles tendon during marathon training, two surgeons cautioned me that I might never run competitively again. Dr. Marcus Vance formulated an incredible kinetic retraining protocol. Just eight months later, I completed the Marathon completely pain-free!"</p>
+                    <div class="testimonial-footer">
+                        <div class="testimonial-avatar">
+                            <img src="assets/images/testimonial-1.jpg" alt="David Mitchell - Marathon Runner">
+                        </div>
+                        <div class="testimonial-meta">
+                            <span class="testimonial-author-name">David Mitchell</span>
+                            <span class="testimonial-patient-condition">Competitive Marathon Runner</span>
+                            <span class="recovery-badge"><i class="fas fa-circle-check mr-1"></i> Full Recovery (8 Months)</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Testimonial 2 -->
+                <div class="testimonial-card">
+                    <div class="testimonial-quote-icon">
+                        <i class="fas fa-quote-left"></i>
+                    </div>
+                    <div class="star-rating mb-3">
+                        <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                    </div>
+                    <p class="testimonial-text">"Spending 9 hours a day at my workstation caused excruciating cervical radiculopathy and tingling numbness down my right arm. Dr. Elena pinpointed the mechanical origin and relieved the pressure in just five sessions. I sleep and work without a single spasm now."</p>
+                    <div class="testimonial-footer">
+                        <div class="testimonial-avatar">
+                            <img src="assets/images/testimonial-2.jpg" alt="Rebecca Chen - Software Systems Architect">
+                        </div>
+                        <div class="testimonial-meta">
+                            <span class="testimonial-author-name">Rebecca Chen</span>
+                            <span class="testimonial-patient-condition">Software Systems Architect</span>
+                            <span class="recovery-badge"><i class="fas fa-circle-check mr-1"></i> Cervical Spine Restored</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Testimonial 3 -->
+                <div class="testimonial-card">
+                    <div class="testimonial-quote-icon">
+                        <i class="fas fa-quote-left"></i>
+                    </div>
+                    <div class="star-rating mb-3">
+                        <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                    </div>
+                    <p class="testimonial-text">"Following a total knee replacement at age 68, I struggled with crippling joint stiffness and swelling. The hydrotherapy sessions and gentle manual mobilization at RestoraCare had me walking unassisted in five weeks. Their staff treats you like family."</p>
+                    <div class="testimonial-footer">
+                        <div class="testimonial-avatar">
+                            <img src="assets/images/testimonial-3.jpg" alt="Robert Sterling - Retired Veteran">
+                        </div>
+                        <div class="testimonial-meta">
+                            <span class="testimonial-author-name">Robert Sterling</span>
+                            <span class="testimonial-patient-condition">Total Knee Arthroplasty</span>
+                            <span class="recovery-badge"><i class="fas fa-circle-check mr-1"></i> Full Range of Motion</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- =========================================================================
+         8. BLOG / TIPS SECTION (3 Cards: Stretching, Workplace, Nutrition)
+         ========================================================================= -->
+    <section class="section fade-up" id="blog">
+        <div class="container">
+            <!-- Section Header -->
+            <div class="section-header text-center">
+                <span class="badge badge-primary mb-2">RECOVERY RESOURCES & TIPS</span>
+                <h2 class="section-title">Latest Rehabilitation Insights & Wellness</h2>
+                <p class="section-subtitle">Doctor-approved physical therapy tips, ergonomic advice, and nutritional strategies to support your daily mobility.</p>
+            </div>
+
+            <!-- Blog Grid -->
+            <div class="blog-grid">
+                <!-- Blog Card 1 -->
+                <article class="blog-card">
+                    <div class="blog-media">
+                        <img src="assets/images/blog-stretching.jpg" alt="Person doing morning stretching exercise to relieve back stiffness">
+                        <span class="blog-category-badge">Spine Health</span>
+                    </div>
+                    <div class="blog-card-body">
+                        <div class="blog-meta">
+                            <span class="blog-meta-item"><i class="far fa-calendar mr-1"></i> Nov 15, 2026</span>
+                            <span class="blog-meta-item"><i class="far fa-clock mr-1"></i> 5 min read</span>
+                        </div>
+                        <h3 class="blog-title"><a href="services.html">5 Essential Daily Stretches to Alleviate Lower Back Stiffness</a></h3>
+                        <p class="blog-desc">Simple, doctor-formulated stretching routines you can execute in 10 minutes every morning to decompress lumbar discs and activate dormant pelvic stabilizers.</p>
+                        <div class="blog-card-footer">
+                            <span class="text-sm font-semibold text-muted"><i class="fas fa-user-doctor mr-1"></i> Dr. Elena Rostova</span>
+                            <a href="services.html" class="blog-read-link">Read Guide <i class="fas fa-arrow-right"></i></a>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Blog Card 2 -->
+                <article class="blog-card">
+                    <div class="blog-media">
+                        <img src="assets/images/blog-workplace.jpg" alt="Ergonomic desk posture setup for neck and shoulder comfort">
+                        <span class="blog-category-badge">Ergonomics</span>
+                    </div>
+                    <div class="blog-card-body">
+                        <div class="blog-meta">
+                            <span class="blog-meta-item"><i class="far fa-calendar mr-1"></i> Nov 12, 2026</span>
+                            <span class="blog-meta-item"><i class="far fa-clock mr-1"></i> 6 min read</span>
+                        </div>
+                        <h3 class="blog-title"><a href="services.html">Ergonomic Desk Setup: Eliminate Neck & Shoulder Strain</a></h3>
+                        <p class="blog-desc">Learn how minor recalibrations to monitor elevation, lumbar chair support, and armrest heights can safeguard your cervical spine from chronic postural tension.</p>
+                        <div class="blog-card-footer">
+                            <span class="text-sm font-semibold text-muted"><i class="fas fa-user-doctor mr-1"></i> Dr. Marcus Vance</span>
+                            <a href="services.html" class="blog-read-link">Read Guide <i class="fas fa-arrow-right"></i></a>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Blog Card 3 -->
+                <article class="blog-card">
+                    <div class="blog-media">
+                        <img src="assets/images/blog-nutrition.jpg" alt="Anti-inflammatory nutrition fueling muscle and joint repair">
+                        <span class="blog-category-badge">Recovery Nutrition</span>
+                    </div>
+                    <div class="blog-card-body">
+                        <div class="blog-meta">
+                            <span class="blog-meta-item"><i class="far fa-calendar mr-1"></i> Nov 08, 2026</span>
+                            <span class="blog-meta-item"><i class="far fa-clock mr-1"></i> 4 min read</span>
+                        </div>
+                        <h3 class="blog-title"><a href="services.html">Anti-Inflammatory Nutrition: Fueling Faster Joint</a></h3>
+                        <p class="blog-desc">Discover clinical nutrition insights and micronutrients that actively diminish inflammatory cytokines, expediting soft-tissue regeneration after therapy sessions.</p>
+                        <div class="blog-card-footer">
+                            <span class="text-sm font-semibold text-muted"><i class="fas fa-user-doctor mr-1"></i> Sarah Jenkins, PT</span>
+                            <a href="services.html" class="blog-read-link">Read Guide <i class="fas fa-arrow-right"></i></a>
+                        </div>
+                    </div>
+                </article>
+            </div>
+
+            <!-- View All Link -->
+            <div class="text-center mt-10">
+                <a href="services.html" class="btn btn-outline-primary btn-lg">Explore All Clinical Articles <i class="fas fa-book-open ml-2"></i></a>
+            </div>
+        </div>
+    </section>
+
+    <!-- =========================================================================
+         9. FAQ SECTION (5 Questions with .faq-item > .faq-question + .faq-answer)
+         ========================================================================= -->
+    <section class="section section-alt fade-up" id="faq">
+        <div class="container">
+            <!-- Section Header -->
+            <div class="section-header text-center">
+                <span class="badge badge-primary mb-2">FREQUENTLY ASKED QUESTIONS</span>
+                <h2 class="section-title">Answers to Common Questions</h2>
+                <p class="section-subtitle">Learn more about our clinical methods, insurance coverage, and what to expect during your first therapy visit.</p>
+            </div>
+
+            <!-- FAQ Accordion -->
+            <div class="faq-accordion">
+                <!-- Question 1 (Default Active) -->
+                <div class="faq-item active">
+                    <button class="faq-question" type="button" aria-expanded="true">
+                        <span>Do I need a doctor's referral to start physiotherapy at RestoraCare?</span>
+                        <i class="fas fa-chevron-down faq-icon"></i>
+                    </button>
+                    <div class="faq-answer">
+                        <p>Under Direct Access legislation, you do not need a physician's prescription or referral to schedule an initial consultation and begin physical therapy at RestoraCare. If your specific health insurance policy requires a referral for billing claims, our dedicated intake coordinators will coordinate directly with your primary physician to obtain proper documentation seamlessly.</p>
+                    </div>
+                </div>
+
+                <!-- Question 2 -->
+                <div class="faq-item">
+                    <button class="faq-question" type="button" aria-expanded="false">
+                        <span>What should I expect during my initial physical therapy consultation?</span>
+                        <i class="fas fa-chevron-down faq-icon"></i>
+                    </button>
+                    <div class="faq-answer">
+                        <p>Your first appointment is a 60-minute comprehensive one-on-one diagnostic assessment with a licensed Doctor of Physical Therapy. We perform functional movement screening, muscle strength testing, joint mobility tests, and posture evaluation. You will also receive your initial hands-on therapeutic treatment and a customized recovery plan with clear milestone goals.</p>
+                    </div>
+                </div>
+
+                <!-- Question 3 -->
+                <div class="faq-item">
+                    <button class="faq-question" type="button" aria-expanded="false">
+                        <span>How many therapy sessions will I need before seeing improvements?</span>
+                        <i class="fas fa-chevron-down faq-icon"></i>
+                    </button>
+                    <div class="faq-answer">
+                        <p>Most patients experience noticeable pain reduction and enhanced mobility within their first 2 to 3 sessions. Acute muscle strains typically resolve in 6 to 8 sessions over 3 to 4 weeks, whereas complex post-surgical rehab or chronic spinal disc issues generally benefit from 12 to 16 sessions. We re-evaluate your progress at every visit to ensure rapid, measurable results.</p>
+                    </div>
+                </div>
+
+                <!-- Question 4 -->
+                <div class="faq-item">
+                    <button class="faq-question" type="button" aria-expanded="false">
+                        <span>Does RestoraCare accept insurance and provide direct billing?</span>
+                        <i class="fas fa-chevron-down faq-icon"></i>
+                    </button>
+                    <div class="faq-answer">
+                        <p>Yes, RestoraCare is proudly in-network with over 30 leading private insurance carriers, including Blue Cross Blue Shield, Aetna, Cigna, UnitedHealthcare, Medicare, and major workers' compensation administrators. Our patient coordinators verify your exact benefits and co-pays prior to your initial visit so you encounter no hidden surprises.</p>
+                    </div>
+                </div>
+
+                <!-- Question 5 -->
+                <div class="faq-item">
+                    <button class="faq-question" type="button" aria-expanded="false">
+                        <span>What should I wear and bring to my therapy sessions?</span>
+                        <i class="fas fa-chevron-down faq-icon"></i>
+                    </button>
+                    <div class="faq-answer">
+                        <p>Please wear comfortable, loose-fitting workout clothing (such as gym shorts, t-shirt, or athletic leggings) and supportive athletic footwear that allows your therapist to inspect and manipulate the affected joint easily. Bring your photo ID, health insurance card, and any relevant MRI or surgical notes if available.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Help Contact Box -->
+            <div class="faq-help-box">
+                <h3 class="text-xl font-bold mb-2">Have a question that wasn't answered here?</h3>
+                <p class="text-muted mb-4">Our clinical care team is standing by to assist with appointments, treatment details, and insurance inquiries.</p>
+                <div class="hero-btn-group justify-center">
+                    <a href="tel:18001234567" class="btn btn-primary"><i class="fas fa-phone mr-2"></i> Call (800) 123-4567</a>
+                    <a href="pricing.html" class="btn btn-outline">Check Insurance Coverage</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- =========================================================================
+         10. CTA BANNER (Full-Width Background Overlay: Book a Session + Call Us)
+         ========================================================================= -->
+    <section class="section section-sm fade-up" aria-label="Book a Physical Therapy Consultation">
+        <div class="container">
+            <div class="cta-banner-bg" style="background-image: url('assets/images/cta-recovery.jpg');">
+                <div class="cta-content">
+                    <span class="badge badge-secondary mb-3"><i class="fas fa-calendar-check mr-2"></i> START YOUR RECOVERY</span>
+                    <h2 class="cta-title">Ready to Live Life Without Chronic Pain?</h2>
+                    <p class="cta-desc">Schedule your comprehensive diagnostic evaluation today. Our dedicated physical therapists will create a personalized treatment plan to help you regain full strength, mobility, and confidence.</p>
+                    <div class="cta-actions">
+                        <a href="services.html" class="btn btn-secondary btn-lg shadow-pulse"><i class="fas fa-calendar-plus mr-2"></i> Book a Session</a>
+                        <a href="tel:18001234567" class="btn btn-outline-white btn-lg"><i class="fas fa-phone mr-2"></i> Call Us: (800) 123-4567</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer Component Container -->
+    <div id="footer-placeholder"></div>
+
+    <!-- Components Script -->
+    <script src="components.js"></script>
+
+    <!-- Biomechanical Interactive Model Controller -->
+    <script>
+    document.addEventListener('DOMContentLoaded', function() {
+        const stage = document.getElementById('bioStageCard');
+        const canvas = document.getElementById('bioKineticCanvas');
+        if (!stage) return;
+
+        const zoneData = {
+            knee: {
+                name: "Knee & ACL Kinetic Chain",
+                mobility: "98.6%",
+                rom: "135° / 0°",
+                pain: "0 / 10",
+                protocol: "Kinetic Chain Plyometrics, Cryo-Compression & ACL Neuromuscular Stabilization.",
+                doctor: "Dr. Marcus Vance, DPT"
+            },
+            spine: {
+                name: "Lumbar Spine & Core Decompression",
+                mobility: "97.2%",
+                rom: "+18° Ext",
+                pain: "1 / 10",
+                protocol: "Targeted Mechanical Traction, McGill Spinal Stabilization & Multifidus Activation.",
+                doctor: "Dr. Elena Rostova, DPT"
+            },
+            shoulder: {
+                name: "Rotator Cuff & Scapular Rhythm",
+                mobility: "96.4%",
+                rom: "175° Abd",
+                pain: "0 / 10",
+                protocol: "Eccentric Tendinopathy Loading, Glenohumeral Glides & Kinetic Chain Integration.",
+                doctor: "Sarah Jenkins, PT, MPT"
+            },
+            neck: {
+                name: "Cervical Postural & Neural Alignment",
+                mobility: "99.1%",
+                rom: "80° Rot",
+                pain: "0 / 10",
+                protocol: "Suboccipital Release, Deep Neck Flexor Re-education & Ergonomic Repositioning.",
+                doctor: "Dr. Elena Rostova, DPT"
+            },
+            hip: {
+                name: "Pelvic Symmetry & Gait Kinetics",
+                mobility: "98.0%",
+                rom: "45° Int/Ext",
+                pain: "0 / 10",
+                protocol: "Pelvic Alignment Mobilization, Gluteus Medius Torque & 3D Gait Retraining.",
+                doctor: "Dr. Marcus Vance, DPT"
+            }
+        };
+
+        const tabs = document.querySelectorAll('.bio-zone-tab');
+        const hotspots = document.querySelectorAll('.bio-hotspot');
+        const nameEl = document.getElementById('telemetryName');
+        const mobilityEl = document.getElementById('telemetryMobility');
+        const romEl = document.getElementById('telemetryRom');
+        const painEl = document.getElementById('telemetryPain');
+        const protocolEl = document.getElementById('telemetryProtocol');
+        const dptEl = document.querySelector('.telemetry-dpt');
+
+        function setActiveZone(zoneKey) {
+            if (!zoneData[zoneKey]) return;
+            const data = zoneData[zoneKey];
+
+            tabs.forEach(t => t.classList.toggle('active', t.getAttribute('data-zone') === zoneKey));
+            hotspots.forEach(h => h.classList.toggle('active', h.getAttribute('data-zone') === zoneKey));
+
+            if (nameEl) nameEl.textContent = data.name;
+            if (mobilityEl) mobilityEl.textContent = data.mobility;
+            if (romEl) romEl.textContent = data.rom;
+            if (painEl) painEl.textContent = data.pain;
+            if (protocolEl) protocolEl.textContent = data.protocol;
+            if (dptEl) dptEl.innerHTML = '<i class="fas fa-user-doctor"></i> ' + data.doctor;
+        }
+
+        tabs.forEach(t => {
+            t.addEventListener('click', function() {
+                setActiveZone(this.getAttribute('data-zone'));
+            });
+        });
+
+        hotspots.forEach(h => {
+            h.addEventListener('click', function() {
+                setActiveZone(this.getAttribute('data-zone'));
+            });
+            h.addEventListener('mouseenter', function() {
+                setActiveZone(this.getAttribute('data-zone'));
+            });
+        });
+
+        // 3D Parallax Tilt
+        stage.addEventListener('mousemove', function(e) {
+            const rect = stage.getBoundingClientRect();
+            const x = (e.clientX - rect.left) / rect.width - 0.5;
+            const y = (e.clientY - rect.top) / rect.height - 0.5;
+            stage.style.transform = 'perspective(900px) rotateY(' + (x * 12) + 'deg) rotateX(' + (-y * 12) + 'deg)';
+        });
+
+        stage.addEventListener('mouseleave', function() {
+            stage.style.transform = 'perspective(900px) rotateY(0deg) rotateX(0deg)';
+        });
+
+        // Canvas Particle & Synapse Network
+        if (canvas) {
+            const ctx = canvas.getContext('2d');
+            let width = (canvas.width = stage.offsetWidth);
+            let height = (canvas.height = stage.offsetHeight);
+
+            window.addEventListener('resize', function() {
+                if (!canvas || !stage) return;
+                width = canvas.width = stage.offsetWidth;
+                height = canvas.height = stage.offsetHeight;
+            });
+
+            const particles = [];
+            const count = 30;
+            for (let i = 0; i < count; i++) {
+                particles.push({
+                    x: Math.random() * width,
+                    y: Math.random() * height,
+                    vx: (Math.random() - 0.5) * 0.6,
+                    vy: (Math.random() - 0.5) * 0.6,
+                    radius: Math.random() * 2 + 1
+                });
+            }
+
+            function renderParticles() {
+                ctx.clearRect(0, 0, width, height);
+                const isDark = document.documentElement.classList.contains('dark');
+                const pColor = isDark ? 'rgba(18, 153, 127, 0.7)' : 'rgba(14, 124, 107, 0.5)';
+                const lColor = isDark ? 'rgba(18, 153, 127, 0.12)' : 'rgba(14, 124, 107, 0.1)';
+
+                for (let i = 0; i < count; i++) {
+                    const p = particles[i];
+                    p.x += p.vx;
+                    p.y += p.vy;
+
+                    if (p.x < 0 || p.x > width) p.vx *= -1;
+                    if (p.y < 0 || p.y > height) p.vy *= -1;
+
+                    ctx.beginPath();
+                    ctx.arc(p.x, p.y, p.radius, 0, Math.PI * 2);
+                    ctx.fillStyle = pColor;
+                    ctx.fill();
+
+                    for (let j = i + 1; j < count; j++) {
+                        const p2 = particles[j];
+                        const dx = p.x - p2.x;
+                        const dy = p.y - p2.y;
+                        const dist = Math.sqrt(dx * dx + dy * dy);
+
+                        if (dist < 85) {
+                            ctx.beginPath();
+                            ctx.moveTo(p.x, p.y);
+                            ctx.lineTo(p2.x, p2.y);
+                            ctx.strokeStyle = lColor;
+                            ctx.lineWidth = 1;
+                            ctx.stroke();
+                        }
+                    }
+                }
+                requestAnimationFrame(renderParticles);
+            }
+            renderParticles();
+        }
+    });
+    </script>
+</body>
+</html>
